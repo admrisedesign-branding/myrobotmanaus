@@ -90,6 +90,14 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 .cor .btn,.doodle .btn{background:#fff;color:var(--bg,var(--or))}
 .btn.sec{flex:none;background:rgba(255,255,255,.1);color:#fff;padding:0 20px;text-transform:none;font:600 15px Inter}
 .futuro svg{width:100%;height:auto;flex:none;aspect-ratio:320/150;margin:4px 0 2px}
+/* convite de indicação */
+.voucher{background:linear-gradient(135deg,#FF4D00,#FF7A2E);border-radius:22px;padding:20px 22px;display:grid;gap:6px;color:#fff;position:relative;box-shadow:0 18px 40px -16px rgba(255,77,0,.6)}
+.vtopo{display:flex;justify-content:space-between;align-items:center}.vtopo img{height:20px}
+.vk{font:800 13px Poppins;text-transform:uppercase;letter-spacing:.1em;background:rgba(11,8,18,.25);border-radius:999px;padding:5px 12px}
+.vt{font:900 30px/1.05 Poppins;text-transform:uppercase;margin-top:8px}.vs{font:600 16px Inter}
+.vcorte{border-top:2px dashed rgba(255,255,255,.55);margin:10px -22px 4px;position:relative}
+.vcorte::before,.vcorte::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--noite,#0B0812)}.vcorte::before{left:-11px}.vcorte::after{right:-11px}
+.vrod{font:700 14px Inter;opacity:.95}
 /* troféu */
 .trofeu{display:grid;gap:8px;justify-items:center;text-align:center;cursor:pointer;color:var(--cream)}
 .trofeu svg{width:min(56vw,230px);height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.25));animation:brilha 2.4s ease-in-out infinite}
@@ -230,9 +238,17 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  </svg>
  <p class="L" style="color:#fff">Daqui a alguns anos, o <span data-crianca>Pedro</span> vai usar tecnologia em qualquer profissão que escolher. O que ele treina aqui, toda semana, vai com ele para a escola, para a faculdade e para o trabalho.</p>
  <p class="L">Quanto antes começa, mais natural fica. Investir nisso agora é dar a ele uma vantagem que ninguém tira.</p>
- <h3 class="T" style="font-size:26px;margin-top:6px">Vamos continuar essa história em 2027?</h3>
- <div id="ano" style="display:grid;gap:10px"></div>
- <p class="err" id="e4"></p>
+ <div class="go"><button class="btn" type="button" data-next>Continuar</button></div>
+</section>
+
+<section class="step no">
+ <div class="meio">
+  <span class="kick an" style="color:var(--or)">2027</span>
+  <h2 class="T an">Vamos continuar essa história <em>em 2027?</em></h2>
+  <p class="L an">O <span data-crianca>Pedro</span> já deu os primeiros passos. No ano que vem, os projetos ficam maiores e os desafios, mais legais.</p>
+  <div id="ano" class="an" style="display:grid;gap:10px"></div>
+  <p class="err" id="e4"></p>
+ </div>
  <div class="go"><button class="btn" type="button" data-next data-req="ano">Continuar</button></div>
 </section>
 
@@ -248,16 +264,6 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 </section>
 
 <section class="step no">
- <span class="kick" style="color:var(--or)">Indique um amigo</span>
- <h2 class="T">Quem também ia <em>amar</em> robótica?</h2>
- <div class="box">O amigo ganha uma <b>aula experimental exclusiva</b>, e vocês ganham um <b>voucher de R$ 50</b> na loja quando ele se matricular.</div>
- <label class="f"><span>Nome do amigo ou da família</span><input type="text" id="ind_nome" placeholder="Família do Lucas"></label>
- <label class="f"><span>WhatsApp</span><input type="tel" id="ind_fone" placeholder="(92) 99999-0000" inputmode="tel"></label>
- <p class="err" id="e6"></p>
- <div class="go"><button class="btn sec" type="button" data-next>Pular</button><button class="btn" type="button" data-next data-req="ind">Indicar</button></div>
-</section>
-
-<section class="step no">
  <span class="kick" style="color:var(--or)">Último passo</span>
  <h2 class="T">Para a gente manter contato</h2>
  <label class="f"><span>E-mail do responsável</span><input type="email" id="email" placeholder="mariana@email.com" autocomplete="email"></label>
@@ -269,7 +275,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 
 <section class="step doodle">
  <div class="meio">
-  <p class="an" style="text-align:center;font-weight:600">Você chegou ao fim. Este é o troféu do <span data-crianca>Pedro</span>:</p>
+  <p class="an" style="text-align:center;font-weight:600">Este é o troféu do <span data-crianca>Pedro</span>. Salve e poste no story!</p>
   <div class="trofeu an" id="trofeu" role="button" tabindex="0" aria-label="Abrir o troféu em tamanho de story">
    <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
     <path d="M38 18h44v26a22 22 0 0 1-44 0V18z" fill="#FFC23D"/><path d="M38 26H22a14 14 0 0 0 16 18M82 26h16a14 14 0 0 1-16 18" fill="none"/>
@@ -281,10 +287,33 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
    <span class="toque">Toque para abrir e salvar no story</span>
   </div>
  </div>
- <h2 class="T" style="font-size:26px;color:var(--cream);margin-top:10px">Obrigado, Mariana!</h2>
- <p style="color:#fff">A sua opinião ajuda outras famílias a conhecerem a escola:</p>
+ <div class="go"><button class="btn" type="button" data-next>Continuar</button></div>
+</section>
+
+<section class="step no">
+ <span class="kick" style="color:var(--or)">Indique a My Robot</span>
+ <h2 class="T">Quem também ia <em>amar</em> robótica?</h2>
+ <p class="L">Mande o convite do <span data-crianca>Pedro</span> para os amigos. Quem chegar pelo seu link ganha uma aula experimental exclusiva.</p>
+ <div class="voucher" id="voucher">
+  <div class="vtopo"><span class="vk">Convite</span><img src="/assets/logo-branco.png" alt="My Robot"></div>
+  <span class="vt">Aula experimental exclusiva</span>
+  <span class="vs">Presente do <span data-crianca>Pedro</span> para você</span>
+  <div class="vcorte"></div>
+  <span class="vrod">Agende em myrobotmanaus.com</span>
+ </div>
+ <div class="box">Quando um amigo indicado se matricular, vocês ganham um <b>voucher de R$ 50</b> na loja da My Robot.</div>
+ <div class="go"><button class="btn sec" type="button" data-next>Agora não</button><button class="btn" type="button" id="compartilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartilhar</button></div>
+</section>
+
+<section class="step doodle">
+ <div class="meio" style="text-align:center">
+  <h2 class="T an" style="color:var(--cream);font-size:clamp(40px,12vw,56px)">Obrigada, Mariana!</h2>
+  <p class="L an" style="color:#fff">Foi um ano lindo ao lado do <span data-crianca>Pedro</span>. Obrigada por confiar na My Robot para fazer parte dessa história.</p>
+  <p class="L an" style="color:#fff;font-weight:700">A gente se vê em 2027!</p>
+ </div>
+ <p style="color:#fff;text-align:center">A sua opinião ajuda outras famílias a conhecerem a escola:</p>
  <a class="google" href="https://www.google.com/maps/search/My+Robot+Manaus" target="_blank" rel="noopener">★ Avaliar no Google</a>
- <button class="btn sec" type="button" id="denovo" style="width:100%;min-height:48px">Ver de novo</button>
+ <button class="btn sec" type="button" id="denovo" style="width:100%;min-height:48px;background:rgba(11,8,18,.28)">Ver de novo</button>
  <p class="demo">Modelo para aprovação, com dados de exemplo.</p>
 </section>
 </form>
@@ -325,7 +354,6 @@ const er=(id,m)=>{$(id).textContent=m;return !m};
 const ok={nps:()=>er('#e3',st.nps===null?'Escolha uma nota de 0 a 10.':''),
  ano:()=>er('#e4',st.ano===null?'Escolha uma opção.':''),
  dados:()=>er('#e5',!$('#nasc').value||!$('#bairro').value.trim()?'Preencha a data de nascimento e o bairro.':''),
- ind:()=>er('#e6',!$('#ind_nome').value.trim()||$('#ind_fone').value.replace(/\D/g,'').length<10?'Coloque o nome e um WhatsApp com DDD, ou toque em Pular.':''),
  email:()=>{const v=$('#email').value.trim();return er('#e7',v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Confira o e-mail.':'')}};
 $('#form').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(!b)return;e.stopPropagation();const r=b.dataset.req;if(r&&!ok[r]())return;const q=b.getBoundingClientRect();avanca(q.left+q.width/2,q.top+q.height/2);});
 $$('input').forEach(i=>i.addEventListener('input',()=>$$('.err').forEach(x=>x.textContent='')));
@@ -358,6 +386,11 @@ async function story(){
   blob=await new Promise(ok=>c.toBlob(ok,'image/png'));return blob;
 }
 async function abrir(){const b=await story();$('#verimg').src=URL.createObjectURL(b);$('#ver').hidden=false;}
+const conviteUrl='https://www.myrobotmanaus.com/?utm_source=indicacao&utm_medium=retrospectiva&utm_campaign=indicacao_2027&utm_content='+encodeURIComponent('familia_'+crianca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'));
+const conviteTxt=`Oi! O ${crianca} faz robótica na My Robot e a gente ama. Eles liberaram uma aula experimental exclusiva para quem vier por indicação nossa. Agenda por aqui:`;
+$('#compartilhar').addEventListener('click',async e=>{e.stopPropagation();
+  try{if(navigator.share){await navigator.share({title:'Convite My Robot',text:conviteTxt,url:conviteUrl});return;}}catch(er){if(er&&er.name==='AbortError')return;}
+  location.href='https://wa.me/?text='+encodeURIComponent(conviteTxt+' '+conviteUrl);});
 $('#trofeu').addEventListener('click',abrir);$('#trofeu').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir();}});
 $('#fechar').addEventListener('click',()=>{$('#ver').hidden=true;});
 $('#salvar').addEventListener('click',async()=>{const b=await story();const nome='trofeu-robotica-2026.png';const f=new File([b],nome,{type:'image/png'});
