@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retrospectiva 2026 · My Robot Manaus</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: o boletim de fim de ano mais bonito que o pai já recebeu; orgulho, não pesquisa
+   IDEA: a TV da escola (fundo noite, cartões coloridos que viram como painel de aeroporto) + o laranja dos "Você sabia?"
+   PICTURE: cada tela é um painel cheio: o ano em números, as habilidades, o futuro, o troféu
+   COLOUR and TYPE: noite #0B0812, laranja #FF4D00, azul #2F6BFF, verde #1FBF66, roxo #7C4DFF; Poppins 900 caixa alta + Inter
+   LAYOUT: uma coluna de celular, botão fixo embaixo, barra de progresso em cima */
+:root{--bg:#0B0812;--card:#17131F;--ink:#fff;--mute:#B9B4C8;--faint:#7E7893;--line:rgba(255,255,255,.1);
+ --or:#FF4D00;--az:#2F6BFF;--vd:#1FBF66;--rx:#7C4DFF;--cream:#FFF3E6}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100svh;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+.topo{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 20px 10px;display:flex;align-items:center;gap:12px}
+.topo img{height:22px}.topo .vol{margin-left:auto;background:none;border:0;color:var(--mute);font:600 14px Inter;min-height:44px;padding:0 4px;cursor:pointer}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+.step{display:none;flex:1;flex-direction:column;gap:16px;padding:8px 20px calc(env(safe-area-inset-bottom) + 24px)}
+.step.on{display:flex;animation:entra .45s ease-out both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.T{font:900 clamp(30px,8.6vw,40px)/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+.T em{font-style:normal;color:var(--or)}
+.L{color:var(--mute);font-size:16px}
+.pill{align-self:flex-start;background:var(--or);color:#fff;font:800 13px Poppins;padding:6px 14px;border-radius:999px;text-transform:uppercase;letter-spacing:.02em}
+/* capa laranja com o fundo da TV */
+.capa{margin:-8px -20px 0;padding:36px 24px 28px;background:linear-gradient(180deg,rgba(255,77,0,.35),rgba(255,77,0,.6) 45%,#FF4D00 78%),url(/assets/retro-fundo.jpg) center/cover;border-radius:0 0 32px 32px;display:flex;flex-direction:column;gap:14px;min-height:56svh;justify-content:flex-end}
+.capa .ano{font:900 clamp(96px,30vw,140px)/.85 Poppins;color:var(--cream);letter-spacing:-.04em;text-shadow:0 8px 30px rgba(0,0,0,.2)}
+.capa .T{color:var(--cream)}.capa p{color:#fff;font-weight:600;font-size:17px;max-width:330px}
+.capa img{height:30px;align-self:flex-start}
+/* cartões no estilo da TV: cor cheia, ondas e virada de aeroporto */
+.cards{display:grid;gap:12px;perspective:1200px}
+.c{position:relative;overflow:hidden;border-radius:22px;padding:18px 20px;background:var(--k,var(--az));color:#fff;display:flex;align-items:center;gap:16px;transform-origin:50% 0;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.c::before{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='120' viewBox='0 0 400 120'><path d='M0 60 Q50 20 100 60 T200 60 T300 60 T400 60' fill='none' stroke='white' stroke-width='14' stroke-linecap='round'/><path d='M0 100 Q50 60 100 100 T200 100 T300 100 T400 100' fill='none' stroke='white' stroke-width='14' stroke-linecap='round'/><path d='M0 20 Q50 -20 100 20 T200 20 T300 20 T400 20' fill='none' stroke='white' stroke-width='14' stroke-linecap='round'/></svg>") 0 0/240px auto repeat}
+.c .n{position:relative;font:900 52px/1 Poppins;letter-spacing:-.03em;min-width:78px}
+.c .t{position:relative;font:800 18px/1.2 Poppins}.c .s{position:relative;display:block;font:500 14px/1.35 Inter;opacity:.92;margin-top:3px}
+.c.az{--k:var(--az)}.c.vd{--k:var(--vd)}.c.rx{--k:var(--rx)}.c.or{--k:var(--or)}
+.step.on .c{animation:flap .7s ease-in-out both}.step.on .c:nth-child(2){animation-delay:.12s}.step.on .c:nth-child(3){animation-delay:.24s}.step.on .c:nth-child(4){animation-delay:.36s}.step.on .c:nth-child(5){animation-delay:.48s}
+@keyframes flap{0%{transform:rotateX(-90deg);opacity:0}60%{transform:rotateX(12deg);opacity:1}100%{transform:none}}
+.ico{position:relative;flex:none;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* perguntas */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:600 15px Inter;cursor:pointer;min-height:46px}
+.chip[aria-pressed=true]{border-color:var(--or);background:rgba(255,77,0,.16)}
+.nps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.nps .chip{border-radius:14px;padding:10px 0;font:800 17px Poppins}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--faint)}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:15px 16px;font:600 16px Inter;cursor:pointer;min-height:58px;width:100%}
+.opt[aria-pressed=true]{border-color:var(--or);background:rgba(255,77,0,.16)}
+.opt b{width:22px;height:22px;border-radius:50%;border:2px solid var(--faint);flex:none}.opt[aria-pressed=true] b{border:7px solid var(--or)}
+label.f{display:flex;flex-direction:column;gap:8px;font:600 14px Inter;color:var(--mute)}
+input,textarea{font:16px Inter;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:100%;color-scheme:dark}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,.55);outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--mute);cursor:pointer}
+.chk input{width:24px;height:24px;accent-color:var(--or);flex:none;padding:0;margin-top:1px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;color:var(--mute);font-size:15px}
+.box b{color:var(--ink)}
+.err{color:#FF8A65;font-size:14px;min-height:20px}
+.go{margin-top:auto;display:flex;gap:10px;padding-top:8px;position:sticky;bottom:calc(env(safe-area-inset-bottom) + 12px)}
+.btn{flex:1;background:var(--or);color:#fff;border:0;border-radius:999px;font:800 17px Poppins;min-height:56px;cursor:pointer;text-transform:uppercase;letter-spacing:.01em;box-shadow:0 10px 24px -8px rgba(255,77,0,.7)}
+.btn.sec{flex:none;background:var(--card);color:var(--mute);box-shadow:none;padding:0 20px;text-transform:none;font:600 15px Inter}
+/* futuro e troféu */
+.futuro{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#1b1430,#0B0812);border:1px solid var(--line);padding:22px 20px;display:grid;gap:12px;position:relative}
+.futuro svg{width:100%;height:auto}
+.trofeu{background:linear-gradient(180deg,rgba(255,77,0,.55),rgba(255,77,0,.92)),url(/assets/retro-fundo.jpg) center/cover;border-radius:28px;padding:26px 22px;text-align:center;display:grid;gap:10px;justify-items:center;color:var(--cream)}
+.trofeu svg{width:150px;height:150px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.trofeu .k{font:800 13px Poppins;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.trofeu .nm{font:900 34px/1 Poppins;text-transform:uppercase}
+.trofeu .sk{font:600 15px Inter;color:#fff}
+.trofeu img{height:22px;margin-top:6px}
+.google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#0B0812;border-radius:999px;min-height:56px;font:800 16px Poppins;text-decoration:none}
+.demo{font-size:12px;color:var(--faint);text-align:center;padding:6px 0 0}
+@media (prefers-reduced-motion:reduce){.step.on,.step.on .c{animation:none}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topo"><img src="/assets/logo-nav.png" alt="My Robot"><button class="vol" id="vol" type="button" hidden>Voltar</button><div class="prog"><i id="prog"></i></div></div>
+<form id="form" novalidate style="display:contents">
+
+<section class="step on">
+ <div class="capa">
+  <img src="/assets/logo-branco.png" alt="My Robot">
+  <div class="ano">2026</div>
+  <h1 class="T">A retrospectiva do <span data-crianca>Pedro</span></h1>
+  <p>Mariana, preparamos um resumo do ano incrível que ele teve na My Robot.</p>
+ </div>
+ <div class="box">Leva 1 minuto. Respondendo até <b>10/12</b>, vocês concorrem a <b>um kit de robótica para montar em casa</b>.</div>
+ <div class="go"><button class="btn" type="button" data-next>Ver a retrospectiva</button></div>
+</section>
+
+<section class="step">
+ <span class="pill">O ano em números</span>
+ <h2 class="T">2026 foi o ano do <em data-crianca>Pedro</em></h2>
+ <div class="cards">
+  <div class="c az"><span class="n">32</span><span><span class="t">aulas de robótica</span><span class="s">toda semana, construindo algo novo</span></span></div>
+  <div class="c vd"><span class="n">9</span><span><span class="t">meses com a gente</span><span class="s">desde março, na turma de sábado</span></span></div>
+  <div class="c rx"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg></div><span><span class="t">Curso First</span><span class="s">a primeira trilha de robótica</span></span></div>
+ </div>
+ <div class="go"><button class="btn" type="button" data-next>Continuar</button></div>
+</section>
+
+<section class="step">
+ <span class="pill">O que ficou com ele</span>
+ <h2 class="T">Cada robô foi um <em>problema resolvido</em></h2>
+ <p class="L">Por trás de cada montagem, o <span data-crianca>Pedro</span> treinou habilidades que vão com ele para a vida:</p>
+ <div class="cards">
+  <div class="c or"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><span><span class="t">Raciocínio lógico</span><span class="s">pensar em etapas antes de agir</span></span></div>
+  <div class="c az"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></div><span><span class="t">Criatividade</span><span class="s">transformar uma ideia em algo que funciona</span></span></div>
+  <div class="c vd"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5"/></svg></div><span><span class="t">Trabalho em equipe</span><span class="s">dividir tarefas e ouvir o colega</span></span></div>
+  <div class="c rx"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></div><span><span class="t">Persistência</span><span class="s">errar, ajustar e tentar de novo</span></span></div>
+ </div>
+ <div class="go"><button class="btn" type="button" data-next>Continuar</button></div>
+</section>
+
+<section class="step">
+ <span class="pill">Sua opinião</span>
+ <h2 class="T">De 0 a 10, quanto o <em data-crianca>Pedro</em> curtiu?</h2>
+ <div class="nps" id="nps"></div>
+ <div class="ends"><span>Não curtiu</span><span>Amou</span></div>
+ <label class="f" id="melhorar" hidden>O que podemos melhorar?<textarea rows="3" placeholder="A gente lê tudo com carinho"></textarea></label>
+ <p class="L" style="margin-top:6px">E do que ele mais gosta? <span style="color:var(--faint)">(pode marcar vários)</span></p>
+ <div class="chips" id="gosta"></div>
+ <p class="err" id="e3"></p>
+ <div class="go"><button class="btn" type="button" data-next data-req="nps">Continuar</button></div>
+</section>
+
+<section class="step">
+ <span class="pill">O futuro</span>
+ <h2 class="T">Vale a pena <em>investir no futuro</em></h2>
+ <div class="futuro">
+  <svg viewBox="0 0 320 150" aria-hidden="true">
+   <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset=".5" stop-color="#7C4DFF"/><stop offset="1" stop-color="#FF4D00"/></linearGradient></defs>
+   <path d="M10 130 C80 125 120 100 160 80 S250 30 305 18" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>
+   <g font-family="Poppins" font-weight="800" font-size="13" fill="#fff">
+    <circle cx="20" cy="129" r="9" fill="#2F6BFF"/><text x="10" y="112">hoje</text>
+    <circle cx="160" cy="80" r="9" fill="#7C4DFF"/><text x="128" y="62">escola</text>
+    <circle cx="300" cy="20" r="11" fill="#FF4D00"/><text x="232" y="48">profissão</text>
+   </g>
+  </svg>
+  <p class="L" style="color:#fff">Daqui a alguns anos, o <span data-crianca>Pedro</span> vai usar tecnologia em qualquer profissão que escolher. O que ele treina aqui, toda semana, vai com ele para a escola, para a faculdade e para o trabalho.</p>
+  <p class="L">Quanto antes começa, mais natural fica.</p>
+ </div>
+ <h3 class="T" style="font-size:24px">E em 2027, ele continua construindo com a gente?</h3>
+ <div id="ano" style="display:grid;gap:10px"></div>
+ <p class="err" id="e4"></p>
+ <div class="go"><button class="btn" type="button" data-next data-req="ano">Continuar</button></div>
+</section>
+
+<section class="step">
+ <span class="pill">Quase lá</span>
+ <h2 class="T">Só faltam 2 informações</h2>
+ <p class="L">Assim a gente prepara uma surpresa no aniversário e pensa em turmas perto de vocês.</p>
+ <label class="f">Data de nascimento do <span data-crianca>Pedro</span><input type="date" id="nasc"></label>
+ <label class="f">Bairro onde moram<input type="text" id="bairro" list="bairros" placeholder="Adrianópolis" autocomplete="off"></label>
+ <datalist id="bairros"></datalist>
+ <p class="err" id="e5"></p>
+ <div class="go"><button class="btn" type="button" data-next data-req="dados">Continuar</button></div>
+</section>
+
+<section class="step">
+ <span class="pill">Indique um amigo</span>
+ <h2 class="T">Quem também ia <em>amar</em> robótica?</h2>
+ <div class="box">O amigo ganha uma <b>aula experimental exclusiva</b>, e vocês ganham um <b>voucher de R$ 50</b> na loja quando ele se matricular.</div>
+ <label class="f">Nome do amigo ou da família<input type="text" id="ind_nome" placeholder="Família do Lucas"></label>
+ <label class="f">WhatsApp<input type="tel" id="ind_fone" placeholder="(92) 99999-0000" inputmode="tel"></label>
+ <p class="err" id="e6"></p>
+ <div class="go"><button class="btn sec" type="button" data-next>Pular</button><button class="btn" type="button" data-next data-req="ind">Indicar</button></div>
+</section>
+
+<section class="step">
+ <span class="pill">Último passo</span>
+ <h2 class="T">Para a gente manter contato</h2>
+ <label class="f">E-mail do responsável<input type="email" id="email" placeholder="mariana@email.com" autocomplete="email"></label>
+ <label class="chk"><input type="checkbox"> Quero receber novidades da My Robot: eventos, colônia de férias e turmas novas.</label>
+ <label class="chk"><input type="checkbox"> Autorizo o uso do meu contato em anúncios da My Robot nas redes sociais. Ele não é compartilhado com mais ninguém.</label>
+ <p class="err" id="e7"></p>
+ <div class="go"><button class="btn" type="button" data-next data-req="email">Enviar</button></div>
+</section>
+
+<section class="step">
+ <div class="trofeu">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M38 18h44v26a22 22 0 0 1-44 0V18z" fill="#FFC23D"/><path d="M38 26H22a14 14 0 0 0 16 18M82 26h16a14 14 0 0 1-16 18" fill="none"/>
+   <path d="M60 66v16M44 100h32l-4-18H48l-4 18z" fill="#FFC23D"/><path d="M52 34l5 5 10-11" fill="none"/></g>
+   <g fill="#fff"><circle cx="18" cy="70" r="3"/><circle cx="102" cy="68" r="3"/><path d="M98 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M20 8l1.5 4 4 1.5-4 1.5L20 19l-1.5-4-4-1.5 4-1.5z"/></g></svg>
+  <span class="k">Troféu Robótica 2026</span>
+  <span class="nm" data-crianca>Pedro</span>
+  <span class="sk">Raciocínio, criatividade, equipe e persistência.<br>O futuro começa agora.</span>
+  <img src="/assets/logo-branco.png" alt="My Robot">
+ </div>
+ <h2 class="T" style="font-size:26px">Obrigado, Mariana!</h2>
+ <p class="L">Tire um print do troféu e poste nos stories marcando <b style="color:#fff">@myrobotmanaus</b>.</p>
+ <p class="L" style="color:#fff;font-weight:600">A sua opinião ajuda outras famílias a conhecerem a escola:</p>
+ <a class="google" href="https://www.google.com/maps/search/My+Robot+Manaus" target="_blank" rel="noopener">★ Avaliar no Google</a>
+ <button class="btn sec" type="button" id="denovo" style="width:100%;min-height:48px">Ver de novo</button>
+ <p class="demo">Modelo para aprovação, com dados de exemplo.</p>
+</section>
+</form>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const steps=$$('.step'),last=steps.length-1;let cur=0;const st={nps:null,ano:null};
+$('#nps').innerHTML=Array.from({length:11},(_,i)=>`<button type="button" class="chip" aria-pressed="false" data-v="${i}">${i}</button>`).join('');
+$('#gosta').innerHTML=['Montar os robôs','Programar','Os professores','Os amigos','Os desafios','Levar o projeto pra casa'].map(g=>`<button type="button" class="chip" aria-pressed="false">${g}</button>`).join('');
+$('#ano').innerHTML=[['sim','Sim! Quero garantir a vaga de 2027'],['outro','Quero conhecer o próximo curso'],['ferias','Tenho interesse na colônia de férias'],['talvez','Ainda não sei']].map(o=>`<button type="button" class="opt" aria-pressed="false" data-v="${o[0]}"><b></b>${o[1]}</button>`).join('');
+$('#bairros').innerHTML=['Adrianópolis','Ponta Negra','Parque 10','Aleixo','Flores','Dom Pedro','Vieiralves','Cidade Nova','Chapada','Nossa Senhora das Graças'].map(b=>`<option value="${b}">`).join('');
+const show=i=>{cur=i;$('.topo img').style.visibility=i===0?'hidden':'visible';steps.forEach((s,k)=>s.classList.toggle('on',k===i));$('#prog').style.width=(i/last*100)+'%';$('#vol').hidden=i===0||i===last;window.scrollTo(0,0);};
+$('#nps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#nps button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.nps=+b.dataset.v;$('#melhorar').hidden=st.nps>6;$('#e3').textContent='';});
+$('#gosta').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
+$('#ano').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ano button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.ano=b.dataset.v;$('#e4').textContent='';});
+const er=(id,m)=>{$(id).textContent=m;return !m};
+const ok={nps:()=>er('#e3',st.nps===null?'Escolha uma nota de 0 a 10.':''),
+ ano:()=>er('#e4',st.ano===null?'Escolha uma opção.':''),
+ dados:()=>er('#e5',!$('#nasc').value||!$('#bairro').value.trim()?'Preencha a data de nascimento e o bairro.':''),
+ ind:()=>er('#e6',!$('#ind_nome').value.trim()||$('#ind_fone').value.replace(/\D/g,'').length<10?'Coloque o nome e um WhatsApp com DDD, ou toque em Pular.':''),
+ email:()=>{const v=$('#email').value.trim();return er('#e7',v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Confira o e-mail.':'')}};
+$('#form').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(!b)return;const r=b.dataset.req;if(r&&!ok[r]())return;show(Math.min(cur+1,last));});
+$$('input').forEach(i=>i.addEventListener('input',()=>$$('.err').forEach(x=>x.textContent='')));
+$('#vol').addEventListener('click',()=>show(Math.max(cur-1,0)));
+$('#denovo').addEventListener('click',()=>{$('#form').reset();st.nps=null;st.ano=null;$$('#nps button,#ano button,#gosta button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#melhorar').hidden=true;show(0);});
+$('#form').addEventListener('submit',e=>e.preventDefault());
+show(0);
+}
+</script>
+</body>
+</html>
