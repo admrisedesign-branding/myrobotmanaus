@@ -99,6 +99,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 .vcorte::before,.vcorte::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--noite,#0B0812)}.vcorte::before{left:-11px}.vcorte::after{right:-11px}
 .vrod{font:700 14px Inter;opacity:.95}
 /* troféu */
+.trofstep #verimg{height:calc(100svh - 270px);max-height:720px;max-width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#FF4D00}
 .trofeu{display:grid;gap:8px;justify-items:center;text-align:center;cursor:pointer;color:var(--cream)}
 .trofeu svg{width:min(56vw,230px);height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.25));animation:brilha 2.4s ease-in-out infinite}
 @keyframes brilha{50%{transform:translateY(-6px) rotate(-2deg)}}
@@ -273,21 +274,12 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="go"><button class="btn" type="button" data-next data-req="email">Enviar</button></div>
 </section>
 
-<section class="step doodle">
- <div class="meio">
-  <p class="an" style="text-align:center;font-weight:600">Este é o troféu do <span data-crianca>Pedro</span>. Salve e poste no story!</p>
-  <div class="trofeu an" id="trofeu" role="button" tabindex="0" aria-label="Abrir o troféu em tamanho de story">
-   <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M38 18h44v26a22 22 0 0 1-44 0V18z" fill="#FFC23D"/><path d="M38 26H22a14 14 0 0 0 16 18M82 26h16a14 14 0 0 1-16 18" fill="none"/>
-    <path d="M60 66v16M44 100h32l-4-18H48l-4 18z" fill="#FFC23D"/><path d="M52 34l5 5 10-11" fill="none"/></g>
-    <g fill="#fff"><circle cx="18" cy="70" r="3"/><circle cx="102" cy="68" r="3"/><path d="M98 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M20 8l1.5 4 4 1.5-4 1.5L20 19l-1.5-4-4-1.5 4-1.5z"/></g></svg>
-   <span class="k">Troféu Robótica 2026</span>
-   <span class="nm" data-crianca>Pedro</span>
-   <span class="sk">Raciocínio, criatividade, equipe e persistência.<br>O futuro começa agora.</span>
-   <span class="toque">Toque para abrir e salvar no story</span>
-  </div>
+<section class="step no trofstep">
+ <div class="meio" style="align-items:center;gap:12px">
+  <img id="verimg" class="an" alt="Troféu Robótica 2026 do Pedro em tamanho de story">
+  <p class="vdica" id="vdica">Salve e poste no story! Se o botão não salvar, toque e segure a imagem.</p>
  </div>
- <div class="go"><button class="btn" type="button" data-next>Continuar</button></div>
+ <div class="go"><button class="btn sec" type="button" data-next>Continuar</button><button class="btn" type="button" id="salvar">Salvar imagem</button></div>
 </section>
 
 <section class="step no">
@@ -318,7 +310,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 </section>
 </form>
 </div>
-<div class="ver" id="ver" hidden><div class="vbox"><img id="verimg" alt="Troféu Robótica 2026 em tamanho de story"><p class="vdica" id="vdica">Se o botão não salvar, toque e segure a imagem.</p><div class="vbt"><button class="btn sec" type="button" id="fechar">Fechar</button><button class="btn" type="button" id="salvar">Salvar imagem</button></div></div></div>
+
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -385,15 +377,13 @@ async function story(){
   x.font='600 34px Inter';x.fillStyle='rgba(255,255,255,.9)';x.fillText('@myrobotmanaus',W/2,1850);
   blob=await new Promise(ok=>c.toBlob(ok,'image/png'));return blob;
 }
-async function abrir(){const b=await story();$('#verimg').src=URL.createObjectURL(b);$('#ver').hidden=false;}
+story().then(b=>{$('#verimg').src=URL.createObjectURL(b);});
 const conviteUrl='https://www.myrobotmanaus.com/?utm_source=indicacao&utm_medium=retrospectiva&utm_campaign=indicacao_2027&utm_content='+encodeURIComponent('familia_'+crianca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'));
 const conviteTxt=`Oi! O ${crianca} faz robótica na My Robot e a gente ama. Eles liberaram uma aula experimental exclusiva para quem vier por indicação nossa. Agenda por aqui:`;
 $('#compartilhar').addEventListener('click',async e=>{e.stopPropagation();
   try{if(navigator.share){await navigator.share({title:'Convite My Robot',text:conviteTxt,url:conviteUrl});return;}}catch(er){if(er&&er.name==='AbortError')return;}
   location.href='https://wa.me/?text='+encodeURIComponent(conviteTxt+' '+conviteUrl);});
-$('#trofeu').addEventListener('click',abrir);$('#trofeu').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir();}});
-$('#fechar').addEventListener('click',()=>{$('#ver').hidden=true;});
-$('#salvar').addEventListener('click',async()=>{const b=await story();const nome='trofeu-robotica-2026.png';const f=new File([b],nome,{type:'image/png'});
+$('#salvar').addEventListener('click',async e=>{e.stopPropagation();const b=await story();const nome='trofeu-robotica-2026.png';const f=new File([b],nome,{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Troféu Robótica 2026'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();$('#vdica').textContent='Se não baixou, toque e segure a imagem para salvar.';});
 
