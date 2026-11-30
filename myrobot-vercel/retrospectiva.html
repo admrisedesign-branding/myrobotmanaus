@@ -71,14 +71,16 @@ body{min-height:100svh;display:flex;justify-content:center}
 .opt[aria-pressed=true]{border-color:var(--or);background:rgba(255,77,0,.16)}
 .opt b{width:22px;height:22px;border-radius:50%;border:2px solid var(--faint);flex:none}.opt[aria-pressed=true] b{border:7px solid var(--or)}
 label.f{display:flex;flex-direction:column;gap:8px;font:600 14px Inter;color:var(--mute)}
-input,textarea{font:16px Inter;padding:14px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:100%;color-scheme:dark}
+input,textarea{display:block;font:16px Inter;padding:0 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:100%;max-width:100%;color-scheme:dark;-webkit-appearance:none;appearance:none}
+input{height:56px;line-height:56px}textarea{padding:14px 16px;line-height:1.5}
+input[type=date]{text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left}input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.6}
 input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,.55);outline-offset:2px}
 .chk{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--mute);cursor:pointer}
-.chk input{width:24px;height:24px;accent-color:var(--or);flex:none;padding:0;margin-top:1px}
+.chk input{width:24px;height:24px;line-height:normal;-webkit-appearance:auto;appearance:auto;accent-color:var(--or);flex:none;padding:0;margin-top:1px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;color:var(--mute);font-size:15px}
 .box b{color:var(--ink)}
 .err{color:#FF8A65;font-size:14px;min-height:20px}
-.go{margin-top:auto;display:flex;gap:10px;padding-top:8px;position:sticky;bottom:calc(env(safe-area-inset-bottom) + 12px)}
+.go{margin-top:auto;display:flex;gap:10px;padding-top:12px}
 .btn{flex:1;background:var(--or);color:#fff;border:0;border-radius:999px;font:800 17px Poppins;min-height:56px;cursor:pointer;text-transform:uppercase;letter-spacing:.01em;box-shadow:0 10px 24px -8px rgba(255,77,0,.7)}
 .btn.sec{flex:none;background:var(--card);color:var(--mute);box-shadow:none;padding:0 20px;text-transform:none;font:600 15px Inter}
 /* futuro e troféu */
@@ -91,6 +93,11 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
 .trofeu .sk{font:600 15px Inter;color:#fff}
 .trofeu img{height:22px;margin-top:6px}
 .google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#0B0812;border-radius:999px;min-height:56px;font:800 16px Poppins;text-decoration:none}
+.trofeu{cursor:pointer}.toque{font:600 13px Inter;color:#fff;background:rgba(11,8,18,.35);border-radius:999px;padding:6px 12px;margin-top:4px}
+.ver{position:fixed;inset:0;z-index:20;background:#0B0812;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px)}.ver[hidden]{display:none}
+.vbox{display:flex;flex-direction:column;gap:12px;align-items:center;max-height:100%;width:100%;max-width:420px}
+.vbox img{max-height:calc(100svh - 170px);max-width:100%;aspect-ratio:9/16;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#FF4D00}
+.vdica{font-size:13px;color:var(--faint);text-align:center}.vbt{display:flex;gap:10px;width:100%}
 .demo{font-size:12px;color:var(--faint);text-align:center;padding:6px 0 0}
 @media (prefers-reduced-motion:reduce){.step.on,.step.on .c{animation:none}.prog i{transition:none}}
 </style>
@@ -105,7 +112,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
   <img src="/assets/logo-branco.png" alt="My Robot">
   <div class="ano">2026</div>
   <h1 class="T">A retrospectiva do <span data-crianca>Pedro</span></h1>
-  <p>Mariana, preparamos um resumo do ano incrível que ele teve na My Robot.</p>
+  <p>Mariana, o Pedro teve um ano e tanto. Separamos os melhores momentos para vocês.</p>
  </div>
  <div class="box">Leva 1 minuto. Respondendo até <b>10/12</b>, vocês concorrem a <b>um kit de robótica para montar em casa</b>.</div>
  <div class="go"><button class="btn" type="button" data-next>Ver a retrospectiva</button></div>
@@ -125,7 +132,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
 <section class="step">
  <span class="pill">O que ficou com ele</span>
  <h2 class="T">Cada robô foi um <em>problema resolvido</em></h2>
- <p class="L">Por trás de cada montagem, o <span data-crianca>Pedro</span> treinou habilidades que vão com ele para a vida:</p>
+ <p class="L">Ele chegou curioso. Hoje monta, programa e explica o próprio projeto. Por trás de cada montagem, treinou o que vai com ele para a vida:</p>
  <div class="cards">
   <div class="c or"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><span><span class="t">Raciocínio lógico</span><span class="s">pensar em etapas antes de agir</span></span></div>
   <div class="c az"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></div><span><span class="t">Criatividade</span><span class="s">transformar uma ideia em algo que funciona</span></span></div>
@@ -137,7 +144,8 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
 
 <section class="step">
  <span class="pill">Sua opinião</span>
- <h2 class="T">De 0 a 10, quanto o <em data-crianca>Pedro</em> curtiu?</h2>
+ <h2 class="T">E pra vocês, como foi esse ano?</h2>
+ <p class="L">De 0 a 10, quanto o <span data-crianca>Pedro</span> curtiu as aulas?</p>
  <div class="nps" id="nps"></div>
  <div class="ends"><span>Não curtiu</span><span>Amou</span></div>
  <label class="f" id="melhorar" hidden>O que podemos melhorar?<textarea rows="3" placeholder="A gente lê tudo com carinho"></textarea></label>
@@ -149,7 +157,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
 
 <section class="step">
  <span class="pill">O futuro</span>
- <h2 class="T">Vale a pena <em>investir no futuro</em></h2>
+ <h2 class="T">O que ele constrói hoje, <em>leva para a vida</em></h2>
  <div class="futuro">
   <svg viewBox="0 0 320 150" aria-hidden="true">
    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset=".5" stop-color="#7C4DFF"/><stop offset="1" stop-color="#FF4D00"/></linearGradient></defs>
@@ -161,9 +169,9 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
    </g>
   </svg>
   <p class="L" style="color:#fff">Daqui a alguns anos, o <span data-crianca>Pedro</span> vai usar tecnologia em qualquer profissão que escolher. O que ele treina aqui, toda semana, vai com ele para a escola, para a faculdade e para o trabalho.</p>
-  <p class="L">Quanto antes começa, mais natural fica.</p>
+  <p class="L">Quanto antes começa, mais natural fica. Investir nisso agora é dar a ele uma vantagem que ninguém tira.</p>
  </div>
- <h3 class="T" style="font-size:24px">E em 2027, ele continua construindo com a gente?</h3>
+ <h3 class="T" style="font-size:24px">Vamos continuar essa história em 2027?</h3>
  <div id="ano" style="display:grid;gap:10px"></div>
  <p class="err" id="e4"></p>
  <div class="go"><button class="btn" type="button" data-next data-req="ano">Continuar</button></div>
@@ -173,7 +181,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
  <span class="pill">Quase lá</span>
  <h2 class="T">Só faltam 2 informações</h2>
  <p class="L">Assim a gente prepara uma surpresa no aniversário e pensa em turmas perto de vocês.</p>
- <label class="f">Data de nascimento do <span data-crianca>Pedro</span><input type="date" id="nasc"></label>
+ <label class="f"><span>Data de nascimento do <span data-crianca>Pedro</span></span><input type="date" id="nasc"></label>
  <label class="f">Bairro onde moram<input type="text" id="bairro" list="bairros" placeholder="Adrianópolis" autocomplete="off"></label>
  <datalist id="bairros"></datalist>
  <p class="err" id="e5"></p>
@@ -201,7 +209,8 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
 </section>
 
 <section class="step">
- <div class="trofeu">
+ <p class="L" style="text-align:center;color:#fff;font-weight:600">Você chegou ao fim. Este é o troféu do <span data-crianca>Pedro</span>:</p>
+ <div class="trofeu" id="trofeu" role="button" tabindex="0" aria-label="Abrir o troféu em tamanho de story">
   <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
    <path d="M38 18h44v26a22 22 0 0 1-44 0V18z" fill="#FFC23D"/><path d="M38 26H22a14 14 0 0 0 16 18M82 26h16a14 14 0 0 1-16 18" fill="none"/>
    <path d="M60 66v16M44 100h32l-4-18H48l-4 18z" fill="#FFC23D"/><path d="M52 34l5 5 10-11" fill="none"/></g>
@@ -210,9 +219,10 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
   <span class="nm" data-crianca>Pedro</span>
   <span class="sk">Raciocínio, criatividade, equipe e persistência.<br>O futuro começa agora.</span>
   <img src="/assets/logo-branco.png" alt="My Robot">
+  <span class="toque">Toque para abrir e salvar</span>
  </div>
  <h2 class="T" style="font-size:26px">Obrigado, Mariana!</h2>
- <p class="L">Tire um print do troféu e poste nos stories marcando <b style="color:#fff">@myrobotmanaus</b>.</p>
+ <p class="L">Salve o troféu e poste nos stories marcando <b style="color:#fff">@myrobotmanaus</b>.</p>
  <p class="L" style="color:#fff;font-weight:600">A sua opinião ajuda outras famílias a conhecerem a escola:</p>
  <a class="google" href="https://www.google.com/maps/search/My+Robot+Manaus" target="_blank" rel="noopener">★ Avaliar no Google</a>
  <button class="btn sec" type="button" id="denovo" style="width:100%;min-height:48px">Ver de novo</button>
@@ -220,6 +230,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(255,77,0,
 </section>
 </form>
 </div>
+<div class="ver" id="ver" hidden><div class="vbox"><img id="verimg" alt="Troféu Robótica 2026 em tamanho de story"><p class="vdica" id="vdica">Se o botão não salvar, toque e segure a imagem.</p><div class="vbt"><button class="btn sec" type="button" id="fechar">Fechar</button><button class="btn" type="button" id="salvar">Salvar imagem</button></div></div></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -243,6 +254,36 @@ $$('input').forEach(i=>i.addEventListener('input',()=>$$('.err').forEach(x=>x.te
 $('#vol').addEventListener('click',()=>show(Math.max(cur-1,0)));
 $('#denovo').addEventListener('click',()=>{$('#form').reset();st.nps=null;st.ano=null;$$('#nps button,#ano button,#gosta button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#melhorar').hidden=true;show(0);});
 $('#form').addEventListener('submit',e=>e.preventDefault());
+const crianca=($('[data-crianca]')||{}).textContent||'';
+const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
+const TROFEU="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M38 18h44v26a22 22 0 0 1-44 0V18z" fill="#FFC23D"/><path d="M38 26H22a14 14 0 0 0 16 18M82 26h16a14 14 0 0 1-16 18" fill="none"/><path d="M60 66v16M44 100h32l-4-18H48l-4 18z" fill="#FFC23D"/><path d="M52 34l5 5 10-11" fill="none"/></g><g fill="#fff"><circle cx="18" cy="70" r="3"/><circle cx="102" cy="68" r="3"/><path d="M98 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M20 8l1.5 4 4 1.5-4 1.5L20 19l-1.5-4-4-1.5 4-1.5z"/></g></svg>');
+let blob=null;
+async function story(){
+  if(blob)return blob;
+  await (document.fonts&&document.fonts.ready);
+  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#FF4D00';x.fillRect(0,0,W,H);
+  try{const f=await img('/assets/retro-fundo.jpg');const r=Math.max(W/f.width,H/f.height);x.drawImage(f,(W-f.width*r)/2,(H-f.height*r)/2,f.width*r,f.height*r);}catch(e){}
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,77,0,.55)');g.addColorStop(.55,'rgba(255,77,0,.85)');g.addColorStop(1,'#FF4D00');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.textAlign='center';x.fillStyle='#FFF3E6';
+  x.font='900 300px Poppins';x.globalAlpha=.16;x.fillText('2026',W/2,430);x.globalAlpha=1;
+  try{const t=await img(TROFEU);x.drawImage(t,W/2-260,360,520,520);}catch(e){}
+  x.font='800 46px Poppins';x.fillStyle='#fff';x.fillText('TROFÉU ROBÓTICA 2026',W/2,1010);
+  let n=crianca.toUpperCase(),fs=150;x.font=`900 ${fs}px Poppins`;while(x.measureText(n).width>W-140&&fs>70){fs-=6;x.font=`900 ${fs}px Poppins`;}
+  x.fillStyle='#FFF3E6';x.fillText(n,W/2,1170);
+  x.font='600 46px Inter';x.fillStyle='#fff';['Raciocínio, criatividade,','equipe e persistência.'].forEach((l,i)=>x.fillText(l,W/2,1290+i*62));
+  x.font='800 52px Poppins';x.fillText('O futuro começa agora.',W/2,1470);
+  [['#2F6BFF',-150],['#1FBF66',-40],['#7C4DFF',70]].forEach(([cor,dx])=>{x.fillStyle=cor;x.beginPath();x.roundRect?x.roundRect(W/2+dx-20,1540,100,22,11):x.rect(W/2+dx-20,1540,100,22);x.fill();});
+  try{const l=await img('/assets/logo-branco.png');const lw=420,lh=l.height*lw/l.width;x.drawImage(l,W/2-lw/2,1660,lw,lh);}catch(e){}
+  x.font='600 34px Inter';x.fillStyle='rgba(255,255,255,.9)';x.fillText('@myrobotmanaus',W/2,1850);
+  blob=await new Promise(ok=>c.toBlob(ok,'image/png'));return blob;
+}
+async function abrir(){const b=await story();$('#verimg').src=URL.createObjectURL(b);$('#ver').hidden=false;}
+$('#trofeu').addEventListener('click',abrir);$('#trofeu').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir();}});
+$('#fechar').addEventListener('click',()=>{$('#ver').hidden=true;});
+$('#salvar').addEventListener('click',async()=>{const b=await story();const nome='trofeu-robotica-2026.png';const f=new File([b],nome,{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Troféu Robótica 2026'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();$('#vdica').textContent='Se não baixou, toque e segure a imagem para salvar.';});
 show(0);
 }
 </script>
