@@ -126,7 +126,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
   <img class="logo an" src="/assets/logo-branco.png" alt="My Robot">
   <div class="ano an">2026</div>
   <h1 class="T an" style="color:var(--cream)">A retrospectiva do <span data-crianca>Pedro</span></h1>
-  <p class="an" style="font-weight:600;font-size:17px">Mariana, o <span data-crianca>Pedro</span> teve um ano e tanto. Separamos os melhores momentos para vocês.</p>
+  <p class="an" style="font-weight:600;font-size:17px"><span data-resp>Mariana, </span>o <span data-crianca>Pedro</span> teve um ano e tanto. Separamos os melhores momentos para vocês.</p>
  </div>
  <div class="vidro">Leva 1 minuto. Respondendo até <b>10/12</b>, vocês concorrem a <b>um kit de robótica para montar em casa</b>.</div>
  <div class="go"><button class="btn" type="button" data-next>Ver a retrospectiva</button></div>
@@ -268,8 +268,8 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <span class="kick" style="color:var(--or)">Último passo</span>
  <h2 class="T">Para a gente manter contato</h2>
  <label class="f"><span>E-mail do responsável</span><input type="email" id="email" placeholder="mariana@email.com" autocomplete="email"></label>
- <label class="chk"><input type="checkbox"> Quero receber novidades da My Robot: eventos, curso intensivo de férias e turmas novas.</label>
- <label class="chk"><input type="checkbox"> Autorizo o uso do meu contato em anúncios da My Robot nas redes sociais. Ele não é compartilhado com mais ninguém.</label>
+ <label class="chk"><input type="checkbox" id="novidades"> Quero receber novidades da My Robot: eventos, curso intensivo de férias e turmas novas.</label>
+ <label class="chk"><input type="checkbox" id="usoanuncio"> Autorizo o uso do meu contato em anúncios da My Robot nas redes sociais. Ele não é compartilhado com mais ninguém.</label>
  <p class="err" id="e7"></p>
  <div class="go"><button class="btn" type="button" data-next data-req="email">Enviar</button></div>
 </section>
@@ -299,7 +299,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 
 <section class="step doodle">
  <div class="meio" style="text-align:center">
-  <h2 class="T an" style="color:var(--cream);font-size:clamp(40px,12vw,56px)">Obrigada, Mariana!</h2>
+  <h2 class="T an" style="color:var(--cream);font-size:clamp(40px,12vw,56px)">Obrigada<span data-resp-fim>, Mariana</span>!</h2>
   <p class="L an" style="color:#fff">Foi um ano lindo ao lado do <span data-crianca>Pedro</span>. Obrigada por confiar na My Robot para fazer parte dessa história.</p>
   <p class="L an" style="color:#fff;font-weight:700">A gente se vê em 2027!</p>
  </div>
@@ -314,6 +314,13 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Link personalizado: ?l=<id do lead no Capta>&c=<criança>&r=<responsável>. Sem eles a página fica genérica ("seu filho") e a resposta não se liga a nenhuma família. */
+const P=new URLSearchParams(location.search);
+const LEAD=/^[0-9a-f-]{36}$/i.test(P.get('l')||'')?P.get('l'):'';
+const NC=(P.get('c')||'').trim().slice(0,40),NR=(P.get('r')||'').trim().slice(0,40);
+$$('[data-crianca]').forEach(e=>e.textContent=NC||'seu filho');
+$$('[data-resp]').forEach(e=>e.textContent=NR?NR+', ':'');
+$$('[data-resp-fim]').forEach(e=>e.textContent=NR?', '+NR:'');
 const steps=$$('.step'),last=steps.length-1;let cur=0,ocupado=false;const st={nps:null,ano:null};
 $('#prog').innerHTML=steps.map(()=>'<i></i>').join('');
 $('#nps').innerHTML=Array.from({length:11},(_,i)=>`<button type="button" class="chip" aria-pressed="false" data-v="${i}">${i}</button>`).join('');
@@ -347,7 +354,23 @@ const ok={nps:()=>er('#e3',st.nps===null?'Escolha uma nota de 0 a 10.':''),
  ano:()=>er('#e4',st.ano===null?'Escolha uma opção.':''),
  dados:()=>er('#e5',!$('#nasc').value||!$('#bairro').value.trim()?'Preencha a data de nascimento e o bairro.':''),
  email:()=>{const v=$('#email').value.trim();return er('#e7',v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Confira o e-mail.':'')}};
-$('#form').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(!b)return;e.stopPropagation();const r=b.dataset.req;if(r&&!ok[r]())return;const q=b.getBoundingClientRect();avanca(q.left+q.width/2,q.top+q.height/2);});
+/* Envia as respostas ao Capta (api/feedback → capta-feedback). Nunca trava a tela: se falhar, a família segue para o agradecimento. */
+function enviar(){
+ try{
+  const gosta=$$('#gosta button[aria-pressed="true"]').map(b=>b.textContent.trim());
+  const melhorar=($('#melhorar textarea').value||'').trim(),mudou=($('#mudou').value||'').trim();
+  const motivos=[];
+  if(st.ano==='sim')motivos.push('quer garantir a vaga de 2027');
+  else if(st.ano==='outro')motivos.push('quer conhecer o próximo curso');
+  else if(st.ano==='ferias')motivos.push('tem interesse no curso intensivo de férias');
+  if(st.nps<=6)motivos.push('deu nota '+st.nps+' na retrospectiva');
+  const corpo={origem_feedback:'Retrospectiva 2026',nps:st.nps,comentario:melhorar||mudou,capta_lead_id:LEAD||undefined,responsavel:NR||undefined,aluno:NC||undefined,
+   email:($('#email').value||'').trim(),bairro:($('#bairro').value||'').trim(),permite_uso:!!$('#usoanuncio').checked,
+   extra:{gosta,mudou,melhorar,ano:st.ano,nascimento:$('#nasc').value||undefined,novidades:!!$('#novidades').checked,contato_equipe:motivos.join(' · ')||undefined}};
+  fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),keepalive:true}).catch(()=>{});
+ }catch(e){}
+}
+$('#form').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(!b)return;e.stopPropagation();const r=b.dataset.req;if(r&&!ok[r]())return;if(r==='email')enviar();const q=b.getBoundingClientRect();avanca(q.left+q.width/2,q.top+q.height/2);});
 $$('input').forEach(i=>i.addEventListener('input',()=>$$('.err').forEach(x=>x.textContent='')));
 $('#vol').addEventListener('click',e=>show(Math.max(cur-1,0),e.clientX,e.clientY));
 $('#denovo').addEventListener('click',()=>{$('#form').reset();st.nps=null;st.ano=null;$$('#nps button,#ano button,#gosta button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#melhorar').hidden=true;show(0);});
@@ -378,7 +401,7 @@ async function story(){
   blob=await new Promise(ok=>c.toBlob(ok,'image/png'));return blob;
 }
 story().then(b=>{$('#verimg').src=URL.createObjectURL(b);});
-const conviteUrl='https://www.myrobotmanaus.com/?utm_source=indicacao&utm_medium=retrospectiva&utm_campaign=indicacao_2027&utm_content='+encodeURIComponent('familia_'+crianca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'));
+const conviteUrl='https://www.myrobotmanaus.com/?utm_source=indicacao&utm_medium=retrospectiva&utm_campaign=indicacao_2027&utm_content='+encodeURIComponent('familia_'+crianca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'))+(LEAD?'&utm_term='+LEAD:'');
 const conviteTxt=`Oi! O ${crianca} faz robótica na My Robot e a gente ama. Eles liberaram uma aula experimental exclusiva para quem vier por indicação nossa. Agenda por aqui:`;
 $('#compartilhar').addEventListener('click',async e=>{e.stopPropagation();
   try{if(navigator.share){await navigator.share({title:'Convite My Robot',text:conviteTxt,url:conviteUrl});return;}}catch(er){if(er&&er.name==='AbortError')return;}
