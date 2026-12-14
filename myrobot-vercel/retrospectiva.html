@@ -76,7 +76,7 @@ body{overflow:hidden;display:flex;justify-content:center}
 .opt{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);color:#fff;border-radius:18px;padding:15px 16px;font:600 16px Inter;cursor:pointer;min-height:58px;width:100%}
 .opt[aria-pressed=true]{border-color:var(--or);background:rgba(255,77,0,.18)}
 .opt b{width:22px;height:22px;border-radius:50%;border:2px solid var(--faint);flex:none}.opt[aria-pressed=true] b{border:7px solid var(--or)}
-label.f{display:flex;flex-direction:column;gap:8px;font:600 14px Inter;color:var(--mute)}
+label.f{display:flex;flex-direction:column;gap:8px;font:600 14px Inter;color:var(--mute)}label.f[hidden]{display:none}
 input,textarea{display:block;font:16px Inter;padding:0 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:#fff;width:100%;max-width:100%;color-scheme:dark;-webkit-appearance:none;appearance:none}
 input{height:56px;line-height:56px}textarea{padding:14px 16px;line-height:1.5}
 input[type=date]{text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left}input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.6}
@@ -268,7 +268,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <span class="kick" style="color:var(--or)">Último passo</span>
  <h2 class="T">Para a gente manter contato</h2>
  <label class="f"><span>E-mail do responsável</span><input type="email" id="email" placeholder="mariana@email.com" autocomplete="email"></label>
- <label class="chk"><input type="checkbox"> Quero receber novidades da My Robot: eventos, colônia de férias e turmas novas.</label>
+ <label class="chk"><input type="checkbox"> Quero receber novidades da My Robot: eventos, curso intensivo de férias e turmas novas.</label>
  <label class="chk"><input type="checkbox"> Autorizo o uso do meu contato em anúncios da My Robot nas redes sociais. Ele não é compartilhado com mais ninguém.</label>
  <p class="err" id="e7"></p>
  <div class="go"><button class="btn" type="button" data-next data-req="email">Enviar</button></div>
@@ -318,7 +318,7 @@ const steps=$$('.step'),last=steps.length-1;let cur=0,ocupado=false;const st={np
 $('#prog').innerHTML=steps.map(()=>'<i></i>').join('');
 $('#nps').innerHTML=Array.from({length:11},(_,i)=>`<button type="button" class="chip" aria-pressed="false" data-v="${i}">${i}</button>`).join('');
 $('#gosta').innerHTML=['Montar os robôs','Programar','Os professores','Os amigos','Os desafios','Levar o projeto pra casa'].map(g=>`<button type="button" class="chip" aria-pressed="false">${g}</button>`).join('');
-$('#ano').innerHTML=[['sim','Sim! Quero garantir a vaga de 2027'],['outro','Quero conhecer o próximo curso'],['ferias','Tenho interesse na colônia de férias'],['talvez','Ainda não sei']].map(o=>`<button type="button" class="opt" aria-pressed="false" data-v="${o[0]}"><b></b>${o[1]}</button>`).join('');
+$('#ano').innerHTML=[['sim','Sim! Quero garantir a vaga de 2027'],['outro','Quero conhecer o próximo curso'],['ferias','Tenho interesse no curso intensivo de férias'],['talvez','Ainda não sei']].map(o=>`<button type="button" class="opt" aria-pressed="false" data-v="${o[0]}"><b></b>${o[1]}</button>`).join('');
 $('#bairros').innerHTML=['Adrianópolis','Ponta Negra','Parque 10','Aleixo','Flores','Dom Pedro','Vieiralves','Cidade Nova','Chapada','Nossa Senhora das Graças'].map(b=>`<option value="${b}">`).join('');
 const corDe=el=>getComputedStyle(el).getPropertyValue('--bg').trim()||'#0B0812';
 const conta=el=>{const n=+el.dataset.conta;if(!n)return;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)};
@@ -339,7 +339,7 @@ function show(i,x,y){
 }
 const avanca=(x,y)=>show(Math.min(cur+1,last),x,y);
 $$('[data-toque]').forEach(s=>s.addEventListener('click',e=>{if(e.target.closest('button,a,input,textarea,label'))return;avanca(e.clientX,e.clientY);}));
-$('#nps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#nps button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.nps=+b.dataset.v;$('#melhorar').hidden=st.nps>6;$('#e3').textContent='';});
+$('#nps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#nps button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.nps=+b.dataset.v;$('#melhorar').hidden=st.nps>=10;$('#e3').textContent='';});
 $('#gosta').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
 $('#ano').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ano button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.ano=b.dataset.v;$('#e4').textContent='';});
 const er=(id,m)=>{$(id).textContent=m;return !m};
