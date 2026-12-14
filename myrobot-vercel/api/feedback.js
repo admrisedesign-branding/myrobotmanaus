@@ -9,6 +9,20 @@
 //
 // Variáveis: CAPTA_URL (opcional) · CAPTA_SLUG · CAPTA_TOKEN
 
+function extras(e) {
+  if (!e || typeof e !== "object") return {};
+  const txt = (v, n) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : undefined);
+  return {
+    gosta: Array.isArray(e.gosta) ? e.gosta.slice(0, 10).map(x => String(x).slice(0, 60)) : undefined,
+    mudou: txt(e.mudou, 1000),
+    melhorar: txt(e.melhorar, 1000),
+    ano: txt(e.ano, 20),
+    nascimento: txt(e.nascimento, 10),
+    novidades: e.novidades === true ? true : undefined,
+    contato_equipe: txt(e.contato_equipe, 200),
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -33,6 +47,8 @@ export default async function handler(req, res) {
       slug, token,
       pesquisa,
       telefone: String(b.telefone || "").replace(/\D/g, ""),
+      // id do lead no Capta (link personalizado da Retrospectiva); sem ele o Capta tenta pelo telefone
+      lead_id: /^[0-9a-f-]{36}$/i.test(String(b.capta_lead_id || "")) ? String(b.capta_lead_id) : undefined,
       nota: nps,
       comentario: String(b.comentario || "").trim(),
       canal: "site",
@@ -42,6 +58,8 @@ export default async function handler(req, res) {
         email: String(b.email || "").trim() || undefined,
         bairro: String(b.bairro || "").trim() || undefined,
         permite_uso: !!b.permite_uso,
+        // campos extras da Retrospectiva, só os que a gente conhece
+        ...extras(b.extra),
         // id do lead no Kommo, só como referência do histórico; o Capta acha
         // o lead pelo telefone
         kommo_lead_id: String(b.lead_id || "").replace(/\D/g, "") || undefined,
