@@ -95,13 +95,15 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 .go.duo{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:22px 0 calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(to top,var(--bg,var(--noite)) 88%,transparent)}
 .go.duo.sob{margin-top:auto}
 .go.duo .vdica{margin:16px 0 -2px}
-.acao{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px}
-.acao>b{font:800 18px Poppins;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.acao p{margin:0;color:var(--mute);font-size:15px}.acao p b{color:#fff}
-.acao .ck{display:none;font:700 12px Inter;font-style:normal;background:#1FBF66;color:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.acao{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px}
+.acao .ai{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:rgba(255,77,0,.16);color:var(--or)}
+.acao .at{min-width:0}.acao .at b{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font:800 15px Poppins;color:#fff;line-height:1.25}
+.acao .at small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.acao .ab{min-width:88px;background:var(--or);color:#fff;border:0;border-radius:999px;font:800 13px Poppins;min-height:44px;padding:0 16px;cursor:pointer;text-transform:uppercase;letter-spacing:.01em}
+.acao .ck{display:none;font:700 11px Inter;font-style:normal;background:#1FBF66;color:#fff;border-radius:999px;padding:3px 9px;white-space:nowrap;text-transform:none}
 .acao.feito .ck{display:inline-block}
-.acao .voucher{box-shadow:none}.acao .btn,.acao .google{width:100%}
-.acao #verimg{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;justify-self:center;box-shadow:0 10px 30px rgba(0,0,0,.4);background:#FF4D00}
+.acao .ax{grid-column:1/-1;display:grid;gap:10px;margin-top:6px}.acao .ax[hidden]{display:none}.acao .google{width:100%}
+.acao #verimg{width:46px;height:82px;object-fit:cover;border-radius:8px;background:#FF4D00;box-shadow:0 6px 16px rgba(0,0,0,.4)}
 .futuro svg{width:100%;height:auto;flex:none;aspect-ratio:320/150;margin:4px 0 2px}
 /* convite de indicação */
 .voucher{background:linear-gradient(135deg,#FF4D00,#FF7A2E);border-radius:22px;padding:20px 22px;display:grid;gap:6px;color:#fff;position:relative;box-shadow:0 18px 40px -16px rgba(255,77,0,.6)}
@@ -296,37 +298,32 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 
 <section class="step no hub">
  <h2 class="T">Obrigada<span data-resp-fim>, Mariana</span>!</h2>
- <p class="L">Foi um ano lindo ao lado do <span data-crianca>Pedro</span>. Se quiser, são três jeitinhos de continuar essa história. Pode voltar a este link quando quiser.</p>
+ <p class="L">Foi um ano lindo ao lado do <span data-crianca>Pedro</span>. Se quiser, continue essa história por aqui. Pode voltar a este link quando quiser.</p>
 
  <div class="acao" id="ac-ind">
-  <b>Indique um amigo <i class="ck">Feito</i></b>
-  <p>Quem chegar pelo seu link ganha uma aula experimental exclusiva. Quando um amigo indicado se matricular, vocês ganham um <b>voucher de R$ 50</b> na loja da My Robot.</p>
-  <div class="voucher" id="voucher">
-  <div class="vtopo"><span class="vk">Convite</span><img src="/assets/logo-branco.png" alt="My Robot"></div>
-  <span class="vt">Aula experimental exclusiva</span>
-  <span class="vs">Presente do <span data-crianca>Pedro</span> para você</span>
-  <div class="vcorte"></div>
-  <span class="vrod">Agende em myrobotmanaus.com</span>
- </div>
-  <button class="btn" type="button" id="compartilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartilhar</button>
+  <span class="ai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span>
+  <div class="at"><b>Indique um amigo<i class="ck">Feito</i></b><small>Ele ganha uma aula experimental. Vocês, R$ 50 de voucher se ele matricular.</small></div>
+  <button class="ab" type="button" id="compartilhar">Indicar</button>
  </div>
 
  <div class="acao" id="ac-goo">
-  <b>Avalie a My Robot no Google <i class="ck">Feito</i></b>
-  <p>O que você diria para outra família que está pensando em matricular o filho? Escreva aqui, copie e cole na avaliação.</p>
-  <label class="f"><textarea id="opiniao" rows="4" placeholder="Ex.: o meu filho adora as aulas e já mostra em casa o que aprendeu..."></textarea></label>
-  <p class="err" id="e8"></p>
-  <a class="google" id="avaliar" href="https://search.google.com/local/writereview?placeid=ChIJJ1dXOUkbbJIRxH1t32yeU2g" target="_blank" rel="noopener">Copiar e avaliar no Google</a>
+  <span class="ai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+  <div class="at"><b>Avalie no Google<i class="ck">Feito</i></b><small>Conte para outra família como é a escola.</small></div>
+  <button class="ab" type="button" id="abrir-goo" aria-expanded="false">Avaliar</button>
+  <div class="ax" id="ax-goo" hidden>
+   <label class="f"><textarea id="opiniao" rows="4" placeholder="Ex.: o meu filho adora as aulas e já mostra em casa o que aprendeu..."></textarea></label>
+   <p class="err" id="e8"></p>
+   <a class="google" id="avaliar" href="https://search.google.com/local/writereview?placeid=ChIJJ1dXOUkbbJIRxH1t32yeU2g" target="_blank" rel="noopener">Copiar e avaliar no Google</a>
+  </div>
  </div>
 
  <div class="acao" id="ac-tro">
-  <b><span>Salve o troféu do <span data-crianca>Pedro</span></span> <i class="ck">Feito</i></b>
   <img id="verimg" alt="Troféu Robótica 2026 do Pedro em tamanho de story">
-  <p class="vdica" id="vdica">Salve e poste no story. Se o botão não salvar, toque e segure a imagem.</p>
-  <button class="btn" type="button" id="salvar">Salvar imagem</button>
+  <div class="at"><b>Salve o troféu<i class="ck">Feito</i></b><small id="vdica">Poste no story do <span data-crianca>Pedro</span>. Se não salvar, toque e segure a imagem.</small></div>
+  <button class="ab" type="button" id="salvar">Salvar</button>
  </div>
 
- <p class="L" style="text-align:center;color:#fff;font-weight:700">A gente se vê em 2027!</p>
+ <p class="L" style="text-align:center;color:#fff;font-weight:700;margin-top:4px">A gente se vê em 2027!</p>
  <p class="demo">Modelo para aprovação, com dados de exemplo.</p>
  <button class="btn sec" type="button" id="denovo" style="width:100%;min-height:48px">Ver de novo</button>
 </section>
@@ -383,6 +380,7 @@ const lerS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}cat
 const gravaS=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let S=lerS();
 const marca=k=>{S.feitos=S.feitos||{};S.feitos[k]=1;gravaS();$('#ac-'+k).classList.add('feito')};
+$('#abrir-goo').addEventListener('click',e=>{e.stopPropagation();const ab=$('#ax-goo').hidden;$('#ax-goo').hidden=!ab;e.currentTarget.setAttribute('aria-expanded',String(ab));e.currentTarget.textContent=ab?'Fechar':'Avaliar';if(ab)setTimeout(()=>$('#opiniao').focus({preventScroll:true}),50);});
 $('#opiniao').addEventListener('input',()=>{S.op=$('#opiniao').value;gravaS()});
 $('#avaliar').addEventListener('click',e=>{e.stopPropagation();const t=($('#opiniao').value||'').trim();
  if(!t){e.preventDefault();er('#e8','Escreva um pouquinho antes de copiar.');return}
