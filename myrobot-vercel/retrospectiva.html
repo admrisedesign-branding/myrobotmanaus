@@ -89,6 +89,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 .btn{flex:1;background:var(--or);color:#fff;border:0;border-radius:999px;font:800 17px Poppins;min-height:56px;cursor:pointer;text-transform:uppercase;letter-spacing:.01em}
 .cor .btn,.doodle .btn{background:#fff;color:var(--bg,var(--or))}
 .btn.sec{flex:none;background:rgba(255,255,255,.1);color:#fff;padding:0 20px;text-transform:none;font:600 15px Inter}
+.go.duo{flex-direction:column;align-items:stretch;gap:10px}.go.duo .btn.sec{width:100%;min-height:48px;padding:0}.go.sob{margin-top:18px}
 .futuro svg{width:100%;height:auto;flex:none;aspect-ratio:320/150;margin:4px 0 2px}
 /* convite de indicação */
 .voucher{background:linear-gradient(135deg,#FF4D00,#FF7A2E);border-radius:22px;padding:20px 22px;display:grid;gap:6px;color:#fff;position:relative;box-shadow:0 18px 40px -16px rgba(255,77,0,.6)}
@@ -286,7 +287,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
   <img id="verimg" class="an" alt="Troféu Robótica 2026 do Pedro em tamanho de story">
   <p class="vdica" id="vdica">Salve e poste no story! Se o botão não salvar, toque e segure a imagem.</p>
  </div>
- <div class="go"><button class="btn sec" type="button" data-next>Continuar</button><button class="btn" type="button" id="salvar">Salvar imagem</button></div>
+ <div class="go duo"><button class="btn" type="button" id="salvar">Salvar imagem</button><button class="btn sec" type="button" data-next>Continuar</button></div>
 </section>
 
 <section class="step no">
@@ -301,7 +302,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
   <span class="vrod">Agende em myrobotmanaus.com</span>
  </div>
  <div class="box">Quando um amigo indicado se matricular, vocês ganham um <b>voucher de R$ 50</b> na loja da My Robot.</div>
- <div class="go"><button class="btn sec" type="button" data-next>Agora não</button><button class="btn" type="button" id="compartilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartilhar</button></div>
+ <div class="go duo sob"><button class="btn" type="button" id="compartilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartilhar</button><button class="btn sec" type="button" data-next>Agora não</button></div>
 </section>
 
 <section class="step doodle">
@@ -311,7 +312,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
   <p class="L an" style="color:#fff;font-weight:700">A gente se vê em 2027!</p>
  </div>
  <p style="color:#fff;text-align:center">A sua opinião ajuda outras famílias a conhecerem a escola:</p>
- <a class="google" href="https://www.google.com/maps/search/My+Robot+Manaus" target="_blank" rel="noopener">★ Avaliar no Google</a>
+ <a class="google" href="https://www.google.com/maps/place/My+Robot+Manaus+-+Escola+de+Rob%C3%B3tica+e+Programa%C3%A7%C3%A3o./@-3.10176,-60.0100593,17z/data=!4m18!1m9!3m8!1s0x926c1b4939575727:0x68539e6cdf6d7dc4!2sMy+Robot+Manaus+-+Escola+de+Rob%C3%B3tica+e+Programa%C3%A7%C3%A3o.!8m2!3d-3.10176!4d-60.0100593!9m1!1b1!16s%2Fg%2F11xvd3r1d6!3m7!1s0x926c1b4939575727:0x68539e6cdf6d7dc4!8m2!3d-3.10176!4d-60.0100593!9m1!1b1!16s%2Fg%2F11xvd3r1d6?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">★ Avaliar no Google</a>
  <button class="btn sec" type="button" id="denovo" style="width:100%;min-height:48px;background:rgba(11,8,18,.28)">Ver de novo</button>
  <p class="demo">Modelo para aprovação, com dados de exemplo.</p>
 </section>
