@@ -17,6 +17,10 @@
       "destination": "/blackfriday.html"
     },
     {
+      "source": "/indicacao",
+      "destination": "/indicacao.html"
+    },
+    {
       "source": "/retrospectiva",
       "destination": "/retrospectiva.html"
     },
