@@ -339,11 +339,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=new URLSearchParams(location.search);
 const LEAD=/^[0-9a-f-]{36}$/i.test(P.get('l')||'')?P.get('l'):'';
 const KITS={
-first:['First','Começou do zero: montou os primeiros robôs e descobriu que consegue fazer eles se mexerem.','Peças na mesa, ideias na cabeça e muitas perguntas. Foi o começo de tudo.','Montar, desmontar e ver o robô se mexer pela primeira vez. Cada peça encaixada foi uma vitória.','Quem acompanha de perto percebe: mais curiosidade, mais atenção e vontade de mostrar o que fez.'],
+first:['First','Começou do zero: montou os primeiros robôs e descobriu que consegue fazê-los se mexer.','Peças na mesa, ideias na cabeça e muitas perguntas. Foi o começo de tudo.','Montar, desmontar e ver o robô se mexer pela primeira vez. Cada peça encaixada foi uma vitória.','Quem acompanha de perto percebe: mais curiosidade, mais atenção e vontade de mostrar o que fez.'],
 onebot:['OneBot','Já monta com mais confiança e começa a programar o que construiu.','Com algumas peças na mão, começou a imaginar tudo o que dava para construir.','Montar ficou mais fácil, e veio o desafio: fazer o robô obedecer ao que ele programou.','Passou a pensar antes de montar e a testar até funcionar. É assim que nasce quem cria.'],
 techbot:['TechBot','Montagens mais elaboradas, com sensores e programação que resolvem desafios de verdade.','Chegou com vontade de ir além da montagem. Queria entender como tudo funciona por dentro.','Sensores, programação e desafios de verdade: errar, ajustar e tentar de novo até dar certo.','Hoje explica o próprio projeto e resolve problemas com lógica. Aparece no jeito de pensar.'],
 gamebot:['GameBot','Criou e programou jogos e controles, e aprendeu a testar até funcionar.','Chegou apaixonado por jogos e descobriu que dava para criar o próprio.','Montar controles, programar as regras e testar até o jogo funcionar de verdade.','Deixou de só jogar e passou a criar. O jeito de pensar mudou junto.'],
-autobot:['Autobot','Construiu veículos e fez eles andarem sozinhos, com a própria programação.','Chegou curioso para saber como um veículo anda e quem manda ele andar.','Montar o carrinho, programar o caminho e ver ele seguir sozinho. Cada teste ensinou algo novo.','Aprendeu que o robô faz o que a gente programa, e que dá para melhorar sempre.'],
+autobot:['Autobot','Construiu veículos e os fez andar sozinhos, com a própria programação.','Chegou curioso para saber como um veículo anda e quem o comanda.','Montar o carrinho, programar o caminho e vê-lo seguir sozinho. Cada teste ensinou algo novo.','Aprendeu que o robô faz o que a gente programa, e que dá para melhorar sempre.'],
 aibotadvanced:['AIBot Advanced','Projetos avançados em que o robô aprende a reagir ao que vê e escuta.','Chegou querendo entender como as máquinas reagem ao que acontece ao redor.','Projetos avançados em que o robô percebe o ambiente e responde sozinho.','Passou a enxergar a tecnologia como algo que ele consegue entender e construir.']};
 const KIT=KITS[(P.get('k')||'').toLowerCase().replace(/[^a-z]/g,'')];
 if(KIT){$('#kitkick').textContent='As aulas dele · Kit '+KIT[0];$('#kittxt').textContent=KIT[1];$('#kitdia').textContent=KIT[2];$('#kitaula').textContent=KIT[3];$('#kitmudou').textContent=KIT[4];}
@@ -409,8 +409,12 @@ $$('input').forEach(i=>i.addEventListener('input',()=>$$('.err').forEach(x=>x.te
 (function(){const a=$('#musica'),b=$('#som');if(!a||!b)return;a.volume=.3;let mudo=false;try{mudo=sessionStorage.getItem('retro_mudo')==='1'}catch(e){}
 const pinta=()=>{b.querySelector('#som-on').hidden=mudo;b.querySelector('#som-off').hidden=!mudo;b.setAttribute('aria-pressed',String(!mudo))};
 a.addEventListener('canplay',()=>{b.hidden=false;pinta()},{once:true});
-const toca=()=>{if(!mudo)a.play().catch(()=>{})};
-['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,function f(e){if(e.target.closest&&e.target.closest('#som'))return;document.removeEventListener(ev,f,true);toca()},true));
+const toca=()=>{if(mudo||!a.paused)return;try{const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+const evs=['pointerup','touchend','click','keydown'];
+const gesto=e=>{if(e.target.closest&&e.target.closest('#som'))return;toca()};
+evs.forEach(ev=>document.addEventListener(ev,gesto,true));
+a.addEventListener('playing',()=>evs.forEach(ev=>document.removeEventListener(ev,gesto,true)));
+a.addEventListener('canplay',toca);toca();
 b.addEventListener('click',e=>{e.stopPropagation();mudo=!mudo;try{sessionStorage.setItem('retro_mudo',mudo?'1':'0')}catch(x){}pinta();mudo?a.pause():a.play().catch(()=>{})});
 })();
 $('#vol').addEventListener('click',e=>show(Math.max(cur-1,0),e.clientX,e.clientY));
@@ -434,7 +438,7 @@ async function story(){
   x.font='800 46px Poppins';x.fillStyle='#fff';x.fillText('TROFÉU ROBÓTICA 2026',W/2,1010);
   let n=crianca.toUpperCase(),fs=150;x.font=`900 ${fs}px Poppins`;while(x.measureText(n).width>W-140&&fs>70){fs-=6;x.font=`900 ${fs}px Poppins`;}
   x.fillStyle='#FFF3E6';x.fillText(n,W/2,1170);
-  x.font='600 46px Inter';x.fillStyle='#fff';['Raciocínio, criatividade,','equipe e persistência.'].forEach((l,i)=>x.fillText(l,W/2,1290+i*62));
+  x.font='600 46px Inter';x.fillStyle='#fff';['Raciocínio, criatividade,','trabalho em equipe e persistência.'].forEach((l,i)=>x.fillText(l,W/2,1290+i*62));
   x.font='800 52px Poppins';x.fillText('O futuro começa agora.',W/2,1470);
   [['#2F6BFF',-150],['#1FBF66',-40],['#7C4DFF',70]].forEach(([cor,dx])=>{x.fillStyle=cor;x.beginPath();x.roundRect?x.roundRect(W/2+dx-20,1540,100,22,11):x.rect(W/2+dx-20,1540,100,22);x.fill();});
   try{const l=await img('/assets/logo-branco.png');const lw=420,lh=l.height*lw/l.width;x.drawImage(l,W/2-lw/2,1660,lw,lh);}catch(e){}
