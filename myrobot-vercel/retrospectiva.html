@@ -264,11 +264,9 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 
 <section class="step no">
  <span class="kick" style="color:var(--or)">Quase lá</span>
- <h2 class="T">Conta um pouco mais do <span data-crianca>Pedro</span></h2>
- <p class="L">No aniversário dele, a gente manda uma mensagem de parabéns. E a escola e a série nos ajudam a conhecer melhor a rotina dele.</p>
+ <h2 class="T">Só faltam 2 informações</h2>
+ <p class="L">No aniversário do <span data-crianca>Pedro</span>, a gente manda uma mensagem de parabéns. E o bairro nos ajuda a conhecer melhor cada família.</p>
  <label class="f"><span>Data de nascimento do <span data-crianca>Pedro</span></span><input type="date" id="nasc"></label>
- <label class="f"><span>Em qual escola o <span data-crianca>Pedro</span> estuda?</span><input type="text" id="escola" placeholder="Nome da escola" autocomplete="off"></label>
- <label class="f"><span>Em que série ele está?</span><input type="text" id="serie" placeholder="Ex.: 3º ano do fundamental" autocomplete="off"></label>
  <label class="f"><span>Bairro onde moram</span><input type="text" id="bairro" list="bairros" placeholder="Adrianópolis" autocomplete="off"></label>
  <datalist id="bairros"></datalist>
  <p class="err" id="e5"></p>
@@ -376,7 +374,7 @@ $('#ano').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 const er=(id,m)=>{$(id).textContent=m;return !m};
 const ok={nps:()=>er('#e3',st.nps===null?'Escolha uma nota de 0 a 10.':(!$('#melhorar').hidden&&!($('#melhorar textarea').value||'').trim())?'Conte o que faria 2027 ser nota 10.':!$$('#gosta button[aria-pressed="true"]').length?'Marque pelo menos uma opção do que ele mais gosta.':!($('#mudou').value||'').trim()?'Conte o que mudou este ano.':''),
  ano:()=>er('#e4',st.ano===null?'Escolha uma opção.':''),
- dados:()=>er('#e5',!$('#nasc').value||!$('#escola').value.trim()||!$('#serie').value.trim()||!$('#bairro').value.trim()?'Preencha os quatro campos para continuar.':''),
+ dados:()=>er('#e5',!$('#nasc').value||!$('#bairro').value.trim()?'Preencha a data de nascimento e o bairro.':''),
  email:()=>{const v=$('#email').value.trim();return er('#e7',!v?'Preencha o e-mail.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Confira o e-mail.':'')}};
 /* Envia as respostas ao Capta (api/feedback → capta-feedback). Nunca trava a tela: se falhar, a família segue para o agradecimento. */
 function enviar(){
@@ -390,7 +388,7 @@ function enviar(){
   if(st.nps<=6)motivos.push('deu nota '+st.nps+' na retrospectiva');
   const corpo={origem_feedback:'Retrospectiva 2026',nps:st.nps,comentario:melhorar||mudou,capta_lead_id:LEAD||undefined,responsavel:NR||undefined,aluno:NC||undefined,
    email:($('#email').value||'').trim(),bairro:($('#bairro').value||'').trim(),permite_uso:!!$('#usoanuncio').checked,
-   extra:{gosta,mudou,melhorar,ano:st.ano,nascimento:$('#nasc').value||undefined,escola:($('#escola').value||'').trim()||undefined,serie:($('#serie').value||'').trim()||undefined,novidades:!!$('#novidades').checked,contato_equipe:motivos.join(' · ')||undefined}};
+   extra:{gosta,mudou,melhorar,ano:st.ano,nascimento:$('#nasc').value||undefined,novidades:!!$('#novidades').checked,contato_equipe:motivos.join(' · ')||undefined}};
   fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),keepalive:true}).catch(()=>{});
  }catch(e){}
 }
