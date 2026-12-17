@@ -91,6 +91,9 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 .cor .btn,.doodle .btn{background:#fff;color:var(--bg,var(--or))}
 .btn.sec{flex:none;background:rgba(255,255,255,.1);color:#fff;padding:0 20px;text-transform:none;font:600 15px Inter}
 .go.duo{flex-direction:column;align-items:stretch;gap:10px}.go.duo .btn.sec{width:100%;min-height:48px;padding:0}.go.sob{margin-top:18px}
+.step:has(.go.duo){padding-bottom:0}
+.go.duo{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:22px 0 calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(to top,var(--bg,var(--noite)) 72%,transparent)}
+.go.duo.sob{margin-top:auto}
 .futuro svg{width:100%;height:auto;flex:none;aspect-ratio:320/150;margin:4px 0 2px}
 /* convite de indicação */
 .voucher{background:linear-gradient(135deg,#FF4D00,#FF7A2E);border-radius:22px;padding:20px 22px;display:grid;gap:6px;color:#fff;position:relative;box-shadow:0 18px 40px -16px rgba(255,77,0,.6)}
