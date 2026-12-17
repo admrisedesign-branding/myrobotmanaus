@@ -141,7 +141,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="meio">
   <span class="kick an">Lembra do primeiro dia?</span>
   <h2 class="T an"><span data-crianca>Pedro</span> chegou curioso, sem saber do que era capaz</h2>
-  <p class="L an">Peças, ideias e muitas perguntas. Era só o começo.</p>
+  <p class="L an" id="kitdia">Peças, ideias e muitas perguntas. Era só o começo.</p>
  </div>
  <p class="dica">Toque para continuar <b>→</b></p>
 </section>
@@ -150,7 +150,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="meio">
   <span class="kick an">Aula após aula</span>
   <h2 class="T an">Cada encontro foi um passo a mais</h2>
-  <p class="L an">Teve dia de acertar de primeira e dia de errar e tentar de novo. É assim que se aprende a criar.</p>
+  <p class="L an" id="kitaula">Teve dia de acertar de primeira e dia de errar e tentar de novo. É assim que se aprende a criar.</p>
  </div>
  <p class="dica">Toque para continuar <b>→</b></p>
 </section>
@@ -159,7 +159,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="meio">
   <span class="kick an">E então algo mudou</span>
   <h2 class="T an"><span data-crianca>Pedro</span> deixou de só usar a tecnologia e começou a criar</h2>
-  <p class="L an">Quem acompanha de perto percebe: aparece no jeito de pensar, de perguntar e de resolver.</p>
+  <p class="L an" id="kitmudou">Quem acompanha de perto percebe: aparece no jeito de pensar, de perguntar e de resolver.</p>
  </div>
  <p class="dica">Toque para continuar <b>→</b></p>
 </section>
@@ -338,9 +338,15 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* Link personalizado: ?l=<id do lead no Capta>&c=<criança>&r=<responsável>. Sem eles a página fica genérica ("seu filho") e a resposta não se liga a nenhuma família. */
 const P=new URLSearchParams(location.search);
 const LEAD=/^[0-9a-f-]{36}$/i.test(P.get('l')||'')?P.get('l'):'';
-const KITS={first:['First','Começou do zero: montou os primeiros robôs e descobriu que consegue fazer eles se mexerem.'],onebot:['OneBot','Já monta com mais confiança e começa a programar o que construiu.'],techbot:['TechBot','Montagens mais elaboradas, com sensores e programação que resolvem desafios de verdade.'],gamebot:['GameBot','Criou e programou jogos e controles, e aprendeu a testar até funcionar.'],autobot:['Autobot','Construiu veículos e fez eles andarem sozinhos, com a própria programação.'],aibotadvanced:['AIBot Advanced','Projetos avançados em que o robô aprende a reagir ao que vê e escuta.']};
+const KITS={
+first:['First','Começou do zero: montou os primeiros robôs e descobriu que consegue fazer eles se mexerem.','Peças na mesa, ideias na cabeça e muitas perguntas. Foi o começo de tudo.','Montar, desmontar e ver o robô se mexer pela primeira vez. Cada peça encaixada foi uma vitória.','Quem acompanha de perto percebe: mais curiosidade, mais atenção e vontade de mostrar o que fez.'],
+onebot:['OneBot','Já monta com mais confiança e começa a programar o que construiu.','Com algumas peças na mão, começou a imaginar tudo o que dava para construir.','Montar ficou mais fácil, e veio o desafio: fazer o robô obedecer ao que ele programou.','Passou a pensar antes de montar e a testar até funcionar. É assim que nasce quem cria.'],
+techbot:['TechBot','Montagens mais elaboradas, com sensores e programação que resolvem desafios de verdade.','Chegou com vontade de ir além da montagem. Queria entender como tudo funciona por dentro.','Sensores, programação e desafios de verdade: errar, ajustar e tentar de novo até dar certo.','Hoje explica o próprio projeto e resolve problemas com lógica. Aparece no jeito de pensar.'],
+gamebot:['GameBot','Criou e programou jogos e controles, e aprendeu a testar até funcionar.','Chegou apaixonado por jogos e descobriu que dava para criar o próprio.','Montar controles, programar as regras e testar até o jogo funcionar de verdade.','Deixou de só jogar e passou a criar. O jeito de pensar mudou junto.'],
+autobot:['Autobot','Construiu veículos e fez eles andarem sozinhos, com a própria programação.','Chegou curioso para saber como um veículo anda e quem manda ele andar.','Montar o carrinho, programar o caminho e ver ele seguir sozinho. Cada teste ensinou algo novo.','Aprendeu que o robô faz o que a gente programa, e que dá para melhorar sempre.'],
+aibotadvanced:['AIBot Advanced','Projetos avançados em que o robô aprende a reagir ao que vê e escuta.','Chegou querendo entender como as máquinas reagem ao que acontece ao redor.','Projetos avançados em que o robô percebe o ambiente e responde sozinho.','Passou a enxergar a tecnologia como algo que ele consegue entender e construir.']};
 const KIT=KITS[(P.get('k')||'').toLowerCase().replace(/[^a-z]/g,'')];
-if(KIT){$('#kitkick').textContent='As aulas dele · Kit '+KIT[0];$('#kittxt').textContent=KIT[1];}
+if(KIT){$('#kitkick').textContent='As aulas dele · Kit '+KIT[0];$('#kittxt').textContent=KIT[1];$('#kitdia').textContent=KIT[2];$('#kitaula').textContent=KIT[3];$('#kitmudou').textContent=KIT[4];}
 const NC=(P.get('c')||'').trim().slice(0,40),NR=(P.get('r')||'').trim().slice(0,40);
 $$('[data-crianca]').forEach(e=>e.textContent=NC||'seu filho');
 $$('[data-resp]').forEach(e=>e.textContent=NR?NR+', ':'');
