@@ -18,8 +18,6 @@ function extras(e) {
     melhorar: txt(e.melhorar, 1000),
     ano: txt(e.ano, 20),
     nascimento: txt(e.nascimento, 10),
-    escola: txt(e.escola, 120),
-    serie: txt(e.serie, 60),
     novidades: e.novidades === true ? true : undefined,
     contato_equipe: txt(e.contato_equipe, 200),
   };
