@@ -409,7 +409,7 @@ async function story(){
   blob=await new Promise(ok=>c.toBlob(ok,'image/png'));return blob;
 }
 story().then(b=>{$('#verimg').src=URL.createObjectURL(b);});
-const conviteUrl='https://www.myrobotmanaus.com/?utm_source=indicacao&utm_medium=retrospectiva&utm_campaign=indicacao_2027&utm_content='+encodeURIComponent('familia_'+crianca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'))+(LEAD?'&utm_term='+LEAD:'');
+const conviteUrl='https://www.myrobotmanaus.com/indicacao?utm_source=indicacao&utm_medium=retrospectiva&utm_campaign=indicacao_2027&utm_content='+encodeURIComponent('familia_'+crianca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'))+(LEAD?'&utm_term='+LEAD:'');
 const conviteTxt=`Oi! O ${crianca} faz robótica na My Robot e a gente ama. Eles liberaram uma aula experimental exclusiva para quem vier por indicação nossa. Agenda por aqui:`;
 $('#compartilhar').addEventListener('click',async e=>{e.stopPropagation();
   try{if(navigator.share){await navigator.share({title:'Convite My Robot',text:conviteTxt,url:conviteUrl});return;}}catch(er){if(er&&er.name==='AbortError')return;}
