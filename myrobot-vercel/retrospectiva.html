@@ -305,14 +305,23 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="go duo sob"><button class="btn" type="button" id="compartilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartilhar</button><button class="btn sec" type="button" data-next>Agora não</button></div>
 </section>
 
+<section class="step no">
+ <div class="meio">
+  <span class="kick an" style="color:var(--or)">Sua opinião vale muito</span>
+  <h2 class="T an">O que você diria para outra família?</h2>
+  <p class="L an">Se uma família estivesse pensando em matricular o filho na My Robot, o que você contaria a ela? Escreva aqui, copie e cole na avaliação do Google.</p>
+  <label class="f an"><span>Sua avaliação</span><textarea id="opiniao" rows="5" placeholder="Ex.: o meu filho adora as aulas e já mostra em casa o que aprendeu..."></textarea></label>
+  <p class="err" id="e8"></p>
+ </div>
+ <div class="go duo"><a class="google" id="avaliar" href="https://www.google.com/maps/place/My+Robot+Manaus/@-3.10176,-60.0100593,17z/data=!4m18!1m9!3m8!1s0x926c1b4939575727:0x68539e6cdf6d7dc4!2sMy+Robot+Manaus!8m2!3d-3.10176!4d-60.0100593!9m1!1b1!16s%2Fg%2F11xvd3r1d6!3m7!1s0x926c1b4939575727:0x68539e6cdf6d7dc4!8m2!3d-3.10176!4d-60.0100593!9m1!1b1!16s%2Fg%2F11xvd3r1d6?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Copiar e avaliar no Google</a><button class="btn sec" type="button" data-next>Agora não</button></div>
+</section>
+
 <section class="step doodle">
  <div class="meio" style="text-align:center">
   <h2 class="T an" style="color:var(--cream);font-size:clamp(40px,12vw,56px)">Obrigada<span data-resp-fim>, Mariana</span>!</h2>
   <p class="L an" style="color:#fff">Foi um ano lindo ao lado do <span data-crianca>Pedro</span>. Obrigada por confiar na My Robot para fazer parte dessa história.</p>
   <p class="L an" style="color:#fff;font-weight:700">A gente se vê em 2027!</p>
  </div>
- <p style="color:#fff;text-align:center">A sua opinião ajuda outras famílias a conhecerem a escola:</p>
- <a class="google" href="https://www.google.com/maps/place/My+Robot+Manaus+-+Escola+de+Rob%C3%B3tica+e+Programa%C3%A7%C3%A3o./@-3.10176,-60.0100593,17z/data=!4m18!1m9!3m8!1s0x926c1b4939575727:0x68539e6cdf6d7dc4!2sMy+Robot+Manaus+-+Escola+de+Rob%C3%B3tica+e+Programa%C3%A7%C3%A3o.!8m2!3d-3.10176!4d-60.0100593!9m1!1b1!16s%2Fg%2F11xvd3r1d6!3m7!1s0x926c1b4939575727:0x68539e6cdf6d7dc4!8m2!3d-3.10176!4d-60.0100593!9m1!1b1!16s%2Fg%2F11xvd3r1d6?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">★ Avaliar no Google</a>
  <button class="btn sec" type="button" id="denovo" style="width:100%;min-height:48px;background:rgba(11,8,18,.28)">Ver de novo</button>
  <p class="demo">Modelo para aprovação, com dados de exemplo.</p>
 </section>
@@ -354,6 +363,10 @@ function show(i,x,y){
 }
 const avanca=(x,y)=>show(Math.min(cur+1,last),x,y);
 $$('[data-toque]').forEach(s=>s.addEventListener('click',e=>{if(e.target.closest('button,a,input,textarea,label'))return;avanca(e.clientX,e.clientY);}));
+$('#avaliar').addEventListener('click',e=>{e.stopPropagation();const t=($('#opiniao').value||'').trim();
+ if(!t){e.preventDefault();er('#e8','Escreva um pouquinho antes de copiar.');return}
+ er('#e8','');try{navigator.clipboard.writeText(t)}catch(_){const a=$('#opiniao');a.select();try{document.execCommand('copy')}catch(__){}}
+ $('#e8').textContent='Copiado! Cole na avaliação do Google.';});
 $('#nps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#nps button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.nps=+b.dataset.v;$('#melhorar').hidden=st.nps>=10;$('#e3').textContent='';});
 $('#gosta').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
 $('#ano').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ano button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.ano=b.dataset.v;$('#e4').textContent='';});
