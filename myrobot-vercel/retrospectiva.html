@@ -95,6 +95,13 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 .go.duo{position:sticky;bottom:0;z-index:5;margin-top:auto;padding:22px 0 calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(to top,var(--bg,var(--noite)) 88%,transparent)}
 .go.duo.sob{margin-top:auto}
 .go.duo .vdica{margin:16px 0 -2px}
+.acao{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px}
+.acao>b{font:800 18px Poppins;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.acao p{margin:0;color:var(--mute);font-size:15px}.acao p b{color:#fff}
+.acao .ck{display:none;font:700 12px Inter;font-style:normal;background:#1FBF66;color:#fff;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.acao.feito .ck{display:inline-block}
+.acao .voucher{box-shadow:none}.acao .btn,.acao .google{width:100%}
+.acao #verimg{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;justify-self:center;box-shadow:0 10px 30px rgba(0,0,0,.4);background:#FF4D00}
 .futuro svg{width:100%;height:auto;flex:none;aspect-ratio:320/150;margin:4px 0 2px}
 /* convite de indicação */
 .voucher{background:linear-gradient(135deg,#FF4D00,#FF7A2E);border-radius:22px;padding:20px 22px;display:grid;gap:6px;color:#fff;position:relative;box-shadow:0 18px 40px -16px rgba(255,77,0,.6)}
@@ -287,41 +294,41 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="go"><button class="btn" type="button" data-next data-req="email">Enviar</button></div>
 </section>
 
-<section class="step no">
- <span class="kick" style="color:var(--or)">Indique a My Robot</span>
- <h2 class="T">Quem também ia <em>amar</em> robótica?</h2>
- <p class="L">Mande o convite do <span data-crianca>Pedro</span> para os amigos. Quem chegar pelo seu link ganha uma aula experimental exclusiva.</p>
- <div class="voucher" id="voucher">
+<section class="step no hub">
+ <h2 class="T">Obrigada<span data-resp-fim>, Mariana</span>!</h2>
+ <p class="L">Foi um ano lindo ao lado do <span data-crianca>Pedro</span>. Se quiser, são três jeitinhos de continuar essa história. Pode voltar a este link quando quiser.</p>
+
+ <div class="acao" id="ac-ind">
+  <b>Indique um amigo <i class="ck">Feito</i></b>
+  <p>Quem chegar pelo seu link ganha uma aula experimental exclusiva. Quando um amigo indicado se matricular, vocês ganham um <b>voucher de R$ 50</b> na loja da My Robot.</p>
+  <div class="voucher" id="voucher">
   <div class="vtopo"><span class="vk">Convite</span><img src="/assets/logo-branco.png" alt="My Robot"></div>
   <span class="vt">Aula experimental exclusiva</span>
   <span class="vs">Presente do <span data-crianca>Pedro</span> para você</span>
   <div class="vcorte"></div>
   <span class="vrod">Agende em myrobotmanaus.com</span>
  </div>
- <div class="box">Quando um amigo indicado se matricular, vocês ganham um <b>voucher de R$ 50</b> na loja da My Robot.</div>
- <div class="go duo sob"><p class="vdica">Depois, uma surpresa para o <span data-crianca>Pedro</span>.</p><button class="btn" type="button" id="compartilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartilhar</button><button class="btn sec" type="button" data-next>Continuar</button></div>
-</section>
+  <button class="btn" type="button" id="compartilhar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:8px"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Compartilhar</button>
+ </div>
 
-<section class="step no">
- <div class="meio">
-  <span class="kick an" style="color:var(--or)">Sua opinião vale muito</span>
-  <h2 class="T an">O que você diria para outra família?</h2>
-  <p class="L an">Se uma família estivesse pensando em matricular o filho na My Robot, o que você contaria a ela? Escreva aqui, copie e cole na avaliação do Google.</p>
-  <label class="f an"><span>Sua avaliação</span><textarea id="opiniao" rows="5" placeholder="Ex.: o meu filho adora as aulas e já mostra em casa o que aprendeu..."></textarea></label>
+ <div class="acao" id="ac-goo">
+  <b>Avalie a My Robot no Google <i class="ck">Feito</i></b>
+  <p>O que você diria para outra família que está pensando em matricular o filho? Escreva aqui, copie e cole na avaliação.</p>
+  <label class="f"><textarea id="opiniao" rows="4" placeholder="Ex.: o meu filho adora as aulas e já mostra em casa o que aprendeu..."></textarea></label>
   <p class="err" id="e8"></p>
+  <a class="google" id="avaliar" href="https://search.google.com/local/writereview?placeid=ChIJJ1dXOUkbbJIRxH1t32yeU2g" target="_blank" rel="noopener">Copiar e avaliar no Google</a>
  </div>
- <div class="go duo"><p class="vdica">Depois, uma surpresa para o <span data-crianca>Pedro</span>.</p><a class="google" id="avaliar" href="https://search.google.com/local/writereview?placeid=ChIJJ1dXOUkbbJIRxH1t32yeU2g" target="_blank" rel="noopener">Copiar e avaliar no Google</a><button class="btn sec" type="button" data-next>Continuar</button></div>
-</section>
 
-<section class="step no trofstep">
- <div class="meio" style="align-items:center;gap:10px;text-align:center">
-  <h2 class="T an" style="color:var(--cream);font-size:clamp(28px,8vw,38px)">Obrigada<span data-resp-fim>, Mariana</span>!</h2>
-  <p class="L an" style="color:#fff">Foi um ano lindo ao lado do <span data-crianca>Pedro</span>. Aqui está o troféu dele: salve e poste no story. A gente se vê em 2027!</p>
-  <img id="verimg" class="an" alt="Troféu Robótica 2026 do Pedro em tamanho de story">
-  <p class="vdica" id="vdica">Se o botão não salvar, toque e segure a imagem.</p>
-  <p class="demo">Modelo para aprovação, com dados de exemplo.</p>
+ <div class="acao" id="ac-tro">
+  <b><span>Salve o troféu do <span data-crianca>Pedro</span></span> <i class="ck">Feito</i></b>
+  <img id="verimg" alt="Troféu Robótica 2026 do Pedro em tamanho de story">
+  <p class="vdica" id="vdica">Salve e poste no story. Se o botão não salvar, toque e segure a imagem.</p>
+  <button class="btn" type="button" id="salvar">Salvar imagem</button>
  </div>
- <div class="go duo"><button class="btn" type="button" id="salvar">Salvar imagem</button><button class="btn sec" type="button" id="denovo">Ver de novo</button></div>
+
+ <p class="L" style="text-align:center;color:#fff;font-weight:700">A gente se vê em 2027!</p>
+ <p class="demo">Modelo para aprovação, com dados de exemplo.</p>
+ <button class="btn sec" type="button" id="denovo" style="width:100%;min-height:48px">Ver de novo</button>
 </section>
 </form>
 </div>
@@ -370,10 +377,17 @@ function show(i,x,y){
 }
 const avanca=(x,y)=>show(Math.min(cur+1,last),x,y);
 $$('[data-toque]').forEach(s=>s.addEventListener('click',e=>{if(e.target.closest('button,a,input,textarea,label'))return;avanca(e.clientX,e.clientY);}));
+/* O que a pessoa já fez fica guardado neste aparelho (por família): ao abrir o link de novo, ela cai direto na tela final, sem responder tudo outra vez. */
+const KEY='retro:'+(LEAD||NC.toLowerCase()||'anon');
+const lerS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return{}}};
+const gravaS=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S=lerS();
+const marca=k=>{S.feitos=S.feitos||{};S.feitos[k]=1;gravaS();$('#ac-'+k).classList.add('feito')};
+$('#opiniao').addEventListener('input',()=>{S.op=$('#opiniao').value;gravaS()});
 $('#avaliar').addEventListener('click',e=>{e.stopPropagation();const t=($('#opiniao').value||'').trim();
  if(!t){e.preventDefault();er('#e8','Escreva um pouquinho antes de copiar.');return}
  er('#e8','');try{navigator.clipboard.writeText(t)}catch(_){const a=$('#opiniao');a.select();try{document.execCommand('copy')}catch(__){}}
- $('#e8').textContent='Copiado! Cole na avaliação do Google.';});
+ $('#e8').textContent='Copiado! Cole na avaliação do Google.';marca('goo');});
 $('#nps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#nps button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.nps=+b.dataset.v;$('#melhorar').hidden=st.nps>=10;$('#e3').textContent='';});
 $('#gosta').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
 $('#ano').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ano button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.ano=b.dataset.v;$('#e4').textContent='';});
@@ -398,7 +412,7 @@ function enviar(){
   fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),keepalive:true}).catch(()=>{});
  }catch(e){}
 }
-$('#form').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(!b)return;e.stopPropagation();const r=b.dataset.req;if(r&&!ok[r]())return;if(r==='email')enviar();const q=b.getBoundingClientRect();avanca(q.left+q.width/2,q.top+q.height/2);});
+$('#form').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(!b)return;e.stopPropagation();const r=b.dataset.req;if(r&&!ok[r]())return;if(r==='email'){enviar();S.fim=1;gravaS();}const q=b.getBoundingClientRect();avanca(q.left+q.width/2,q.top+q.height/2);});
 $$('input').forEach(i=>i.addEventListener('input',()=>$$('.err').forEach(x=>x.textContent='')));
 (function(){const a=$('#musica'),b=$('#som');if(!a||!b)return;a.volume=.3;let mudo=false;try{mudo=sessionStorage.getItem('retro_mudo')==='1'}catch(e){}
 const pinta=()=>{b.querySelector('#som-on').hidden=mudo;b.querySelector('#som-off').hidden=!mudo;b.setAttribute('aria-pressed',String(!mudo))};
@@ -412,7 +426,7 @@ a.addEventListener('canplay',toca);toca();
 b.addEventListener('click',e=>{e.stopPropagation();mudo=!mudo;try{sessionStorage.setItem('retro_mudo',mudo?'1':'0')}catch(x){}pinta();mudo?a.pause():a.play().catch(()=>{})});
 })();
 $('#vol').addEventListener('click',e=>show(Math.max(cur-1,0),e.clientX,e.clientY));
-$('#denovo').addEventListener('click',()=>{$('#form').reset();st.nps=null;st.ano=null;$$('#nps button,#ano button,#gosta button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#melhorar').hidden=true;show(0);});
+$('#denovo').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}S={};$$('.acao').forEach(a=>a.classList.remove('feito'));$('#form').reset();st.nps=null;st.ano=null;$$('#nps button,#ano button,#gosta button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#melhorar').hidden=true;show(0);});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&steps[cur].hasAttribute('data-toque'))avanca();if(e.key==='ArrowLeft'&&cur>0)show(cur-1);});
 $('#form').addEventListener('submit',e=>e.preventDefault());
 const crianca=($('[data-crianca]')||{}).textContent||'';
@@ -443,13 +457,14 @@ story().then(b=>{$('#verimg').src=URL.createObjectURL(b);});
 const conviteUrl='https://www.myrobotmanaus.com/indicacao?utm_source=indicacao&utm_medium=retrospectiva&utm_campaign=indicacao_2027&utm_content='+encodeURIComponent('familia_'+crianca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'))+(LEAD?'&utm_term='+LEAD:'');
 const conviteTxt=`Oi! O ${crianca} faz robótica na My Robot e a gente ama. Eles liberaram uma aula experimental exclusiva para quem vier por indicação nossa. Agenda por aqui:`;
 $('#compartilhar').addEventListener('click',async e=>{e.stopPropagation();
-  try{if(navigator.share){await navigator.share({title:'Convite My Robot',text:conviteTxt,url:conviteUrl});return;}}catch(er){if(er&&er.name==='AbortError')return;}
-  location.href='https://wa.me/?text='+encodeURIComponent(conviteTxt+' '+conviteUrl);});
+  try{if(navigator.share){await navigator.share({title:'Convite My Robot',text:conviteTxt,url:conviteUrl});marca('ind');return;}}catch(er){if(er&&er.name==='AbortError')return;}
+  marca('ind');location.href='https://wa.me/?text='+encodeURIComponent(conviteTxt+' '+conviteUrl);});
 $('#salvar').addEventListener('click',async e=>{e.stopPropagation();const b=await story();const nome='trofeu-robotica-2026.png';const f=new File([b],nome,{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Troféu Robótica 2026'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();$('#vdica').textContent='Se não baixou, toque e segure a imagem para salvar.';});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Troféu Robótica 2026'});marca('tro');return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();a.remove();marca('tro');$('#vdica').textContent='Se não baixou, toque e segure a imagem para salvar.';});
 
 document.documentElement.style.setProperty('--fundo',corDe(steps[0]));$$('#prog i')[0].classList.add('ok');$('#logo').style.visibility='hidden';
+if(S.fim){if(S.op)$('#opiniao').value=S.op;Object.keys(S.feitos||{}).forEach(k=>{const a=$('#ac-'+k);if(a)a.classList.add('feito')});show(last,innerWidth/2,innerHeight/2);}
 }
 </script>
 </body>
