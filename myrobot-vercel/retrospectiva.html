@@ -167,9 +167,9 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 <section class="step rx cor" data-toque>
  <div class="meio">
   <div class="icog an"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg></div>
-  <span class="kick an">As aulas dele</span>
+  <span class="kick an" id="kitkick">As aulas dele</span>
   <h2 class="T an">Robótica, programação e desafios</h2>
-  <p class="L an">Montar, programar e ver o robô ganhar vida.</p>
+  <p class="L an" id="kittxt">Montar, programar e ver o robô ganhar vida.</p>
  </div>
  <p class="dica">Toque para continuar <b>→</b></p>
 </section>
@@ -338,6 +338,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* Link personalizado: ?l=<id do lead no Capta>&c=<criança>&r=<responsável>. Sem eles a página fica genérica ("seu filho") e a resposta não se liga a nenhuma família. */
 const P=new URLSearchParams(location.search);
 const LEAD=/^[0-9a-f-]{36}$/i.test(P.get('l')||'')?P.get('l'):'';
+const KITS={first:['First','Começou do zero: montou os primeiros robôs e descobriu que consegue fazer eles se mexerem.'],onebot:['OneBot','Já monta com mais confiança e começa a programar o que construiu.'],techbot:['TechBot','Montagens mais elaboradas, com sensores e programação que resolvem desafios de verdade.'],gamebot:['GameBot','Criou e programou jogos e controles, e aprendeu a testar até funcionar.'],autobot:['Autobot','Construiu veículos e fez eles andarem sozinhos, com a própria programação.'],aibotadvanced:['AIBot Advanced','Projetos avançados em que o robô aprende a reagir ao que vê e escuta.']};
+const KIT=KITS[(P.get('k')||'').toLowerCase().replace(/[^a-z]/g,'')];
+if(KIT){$('#kitkick').textContent='As aulas dele · Kit '+KIT[0];$('#kittxt').textContent=KIT[1];}
 const NC=(P.get('c')||'').trim().slice(0,40),NR=(P.get('r')||'').trim().slice(0,40);
 $$('[data-crianca]').forEach(e=>e.textContent=NC||'seu filho');
 $$('[data-resp]').forEach(e=>e.textContent=NR?NR+', ':'');
