@@ -37,6 +37,7 @@ body{overflow:hidden;display:flex;justify-content:center}
 .app{position:relative;width:100%;max-width:520px;height:100%;height:100svh;overflow:hidden}
 .topo{position:absolute;z-index:10;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 12px) 20px 10px;display:flex;align-items:center;gap:12px;pointer-events:none}
 .topo>*{pointer-events:auto}.topo img{height:22px}
+.topo .som{margin-left:auto;background:rgba(0,0,0,.22);border:0;width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.topo .vol:not([hidden])+.som{margin-left:0}
 .topo .vol{margin-left:auto;background:rgba(0,0,0,.22);border:0;color:#fff;font:600 14px Inter;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer}
 .prog{position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 4px);display:flex;gap:4px;height:3px}
 .prog i{flex:1;border-radius:3px;background:rgba(255,255,255,.3)}.prog i.ok{background:#fff}
@@ -119,7 +120,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 </head>
 <body>
 <div class="app">
-<div class="topo"><div class="prog" id="prog"></div><img src="/assets/logo-branco.png" alt="My Robot" id="logo"><button class="vol" id="vol" type="button" hidden>Voltar</button></div>
+<div class="topo"><div class="prog" id="prog"></div><img src="/assets/logo-branco.png" alt="My Robot" id="logo"><button class="vol" id="vol" type="button" hidden>Voltar</button><button class="som" id="som" type="button" aria-label="Som" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="som-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="som-off" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button><audio id="musica" src="/assets/musica-retrospectiva.mp3" loop preload="auto"></audio></div>
 <form id="form" novalidate style="display:contents">
 
 <section class="step doodle capa on" data-toque>
@@ -164,7 +165,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="meio">
   <div class="icog an"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg></div>
   <span class="kick an">As aulas dele</span>
-  <h2 class="T an">Robótica, programação e IA</h2>
+  <h2 class="T an">Robótica, programação e desafios</h2>
   <p class="L an">Montar, programar e ver o robô ganhar vida.</p>
  </div>
  <p class="dica">Toque para continuar <b>→</b></p>
@@ -263,9 +264,11 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 
 <section class="step no">
  <span class="kick" style="color:var(--or)">Quase lá</span>
- <h2 class="T">Só faltam 2 informações</h2>
- <p class="L">Assim a gente prepara uma surpresa no aniversário e pensa em turmas perto de vocês.</p>
+ <h2 class="T">Conta um pouco mais do <span data-crianca>Pedro</span></h2>
+ <p class="L">No aniversário dele, a gente manda uma mensagem de parabéns. E a escola e a série nos ajudam a conhecer melhor a rotina dele.</p>
  <label class="f"><span>Data de nascimento do <span data-crianca>Pedro</span></span><input type="date" id="nasc"></label>
+ <label class="f"><span>Em qual escola o <span data-crianca>Pedro</span> estuda?</span><input type="text" id="escola" placeholder="Nome da escola" autocomplete="off"></label>
+ <label class="f"><span>Em que série ele está?</span><input type="text" id="serie" placeholder="Ex.: 3º ano do fundamental" autocomplete="off"></label>
  <label class="f"><span>Bairro onde moram</span><input type="text" id="bairro" list="bairros" placeholder="Adrianópolis" autocomplete="off"></label>
  <datalist id="bairros"></datalist>
  <p class="err" id="e5"></p>
@@ -373,7 +376,7 @@ $('#ano').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 const er=(id,m)=>{$(id).textContent=m;return !m};
 const ok={nps:()=>er('#e3',st.nps===null?'Escolha uma nota de 0 a 10.':(!$('#melhorar').hidden&&!($('#melhorar textarea').value||'').trim())?'Conte o que faria 2027 ser nota 10.':!$$('#gosta button[aria-pressed="true"]').length?'Marque pelo menos uma opção do que ele mais gosta.':!($('#mudou').value||'').trim()?'Conte o que mudou este ano.':''),
  ano:()=>er('#e4',st.ano===null?'Escolha uma opção.':''),
- dados:()=>er('#e5',!$('#nasc').value||!$('#bairro').value.trim()?'Preencha a data de nascimento e o bairro.':''),
+ dados:()=>er('#e5',!$('#nasc').value||!$('#escola').value.trim()||!$('#serie').value.trim()||!$('#bairro').value.trim()?'Preencha os quatro campos para continuar.':''),
  email:()=>{const v=$('#email').value.trim();return er('#e7',!v?'Preencha o e-mail.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Confira o e-mail.':'')}};
 /* Envia as respostas ao Capta (api/feedback → capta-feedback). Nunca trava a tela: se falhar, a família segue para o agradecimento. */
 function enviar(){
@@ -387,12 +390,19 @@ function enviar(){
   if(st.nps<=6)motivos.push('deu nota '+st.nps+' na retrospectiva');
   const corpo={origem_feedback:'Retrospectiva 2026',nps:st.nps,comentario:melhorar||mudou,capta_lead_id:LEAD||undefined,responsavel:NR||undefined,aluno:NC||undefined,
    email:($('#email').value||'').trim(),bairro:($('#bairro').value||'').trim(),permite_uso:!!$('#usoanuncio').checked,
-   extra:{gosta,mudou,melhorar,ano:st.ano,nascimento:$('#nasc').value||undefined,novidades:!!$('#novidades').checked,contato_equipe:motivos.join(' · ')||undefined}};
+   extra:{gosta,mudou,melhorar,ano:st.ano,nascimento:$('#nasc').value||undefined,escola:($('#escola').value||'').trim()||undefined,serie:($('#serie').value||'').trim()||undefined,novidades:!!$('#novidades').checked,contato_equipe:motivos.join(' · ')||undefined}};
   fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),keepalive:true}).catch(()=>{});
  }catch(e){}
 }
 $('#form').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(!b)return;e.stopPropagation();const r=b.dataset.req;if(r&&!ok[r]())return;if(r==='email')enviar();const q=b.getBoundingClientRect();avanca(q.left+q.width/2,q.top+q.height/2);});
 $$('input').forEach(i=>i.addEventListener('input',()=>$$('.err').forEach(x=>x.textContent='')));
+(function(){const a=$('#musica'),b=$('#som');if(!a||!b)return;a.volume=.3;let mudo=false;try{mudo=sessionStorage.getItem('retro_mudo')==='1'}catch(e){}
+const pinta=()=>{b.querySelector('#som-on').hidden=mudo;b.querySelector('#som-off').hidden=!mudo;b.setAttribute('aria-pressed',String(!mudo))};
+a.addEventListener('canplay',()=>{b.hidden=false;pinta()},{once:true});
+const toca=()=>{if(!mudo)a.play().catch(()=>{})};
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,function f(e){if(e.target.closest&&e.target.closest('#som'))return;document.removeEventListener(ev,f,true);toca()},true));
+b.addEventListener('click',e=>{e.stopPropagation();mudo=!mudo;try{sessionStorage.setItem('retro_mudo',mudo?'1':'0')}catch(x){}pinta();mudo?a.pause():a.play().catch(()=>{})});
+})();
 $('#vol').addEventListener('click',e=>show(Math.max(cur-1,0),e.clientX,e.clientY));
 $('#denovo').addEventListener('click',()=>{$('#form').reset();st.nps=null;st.ano=null;$$('#nps button,#ano button,#gosta button').forEach(x=>x.setAttribute('aria-pressed','false'));$('#melhorar').hidden=true;show(0);});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&steps[cur].hasAttribute('data-toque'))avanca();if(e.key==='ArrowLeft'&&cur>0)show(cur-1);});
