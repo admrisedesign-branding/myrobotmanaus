@@ -463,6 +463,8 @@ $('#salvar').addEventListener('click',async e=>{e.stopPropagation();const b=awai
 
 document.documentElement.style.setProperty('--fundo',corDe(steps[0]));$$('#prog i')[0].classList.add('ok');$('#logo').style.visibility='hidden';
 if(S.fim){if(S.op)$('#opiniao').value=S.op;Object.keys(S.feitos||{}).forEach(k=>{const a=$('#ac-'+k);if(a)a.classList.add('feito')});show(last,innerWidth/2,innerHeight/2);}
+/* Outro aparelho (ou dados do navegador limpos): pergunta ao Capta se essa família já respondeu e, se sim, abre direto na tela final. */
+if(!S.fim&&LEAD){fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consulta:1,capta_lead_id:LEAD})}).then(r=>r.json()).then(d=>{if(d&&d.respondeu&&cur===0&&!S.fim){S.fim=1;gravaS();show(last,innerWidth/2,innerHeight/2);}}).catch(()=>{});}
 }
 </script>
 </body>

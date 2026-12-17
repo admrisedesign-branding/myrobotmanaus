@@ -37,6 +37,17 @@ export default async function handler(req, res) {
 
   try {
     const b = req.body || {};
+    // consulta: "essa família já respondeu?" — o link volta direto para a tela final em qualquer aparelho
+    if (b.consulta) {
+      if (!/^[0-9a-f-]{36}$/i.test(String(b.capta_lead_id || ""))) return res.status(200).json({ respondeu: false });
+      const rc = await fetch(`${base}/api/capta-feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug, token, pesquisa: "Matriculados", consulta: true, lead_id: String(b.capta_lead_id) }),
+      });
+      const dc = rc.ok ? await rc.json().catch(() => ({})) : {};
+      return res.status(200).json({ respondeu: !!dc.respondeu });
+    }
     const nps = (b.nps === 0 || b.nps) ? Number(b.nps) : null;
     // "evento: Feira X" → pesquisa própria do evento; sem isso, é a dos matriculados
     const pesquisa = b.origem_feedback
