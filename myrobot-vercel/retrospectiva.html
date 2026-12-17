@@ -226,9 +226,9 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="nps" id="nps"></div>
  <div class="ends"><span>Não curtiu</span><span>Amou</span></div>
  <label class="f" id="melhorar" hidden><span>O que faria 2027 ser nota 10?</span><textarea rows="3" placeholder="Pode contar, a gente lê tudo com carinho"></textarea></label>
- <p class="L" style="margin-top:6px">Do que ele mais gosta na My Robot? <span style="color:var(--faint)">(pode marcar vários)</span></p>
+ <p class="L" style="margin-top:6px">Do que ele mais gosta na My Robot? <span style="color:var(--faint)">(marque pelo menos um)</span></p>
  <div class="chips" id="gosta"></div>
- <label class="f" style="margin-top:6px"><span>O que mudou no <span data-crianca>Pedro</span> este ano? <span style="color:var(--faint);font-weight:500">(opcional)</span></span><textarea id="mudou" rows="3" placeholder="Ficou mais paciente, adora explicar como as coisas funcionam…"></textarea></label>
+ <label class="f" style="margin-top:6px"><span>O que mudou no <span data-crianca>Pedro</span> este ano?</span><textarea id="mudou" rows="3" placeholder="Ficou mais paciente, adora explicar como as coisas funcionam…"></textarea></label>
  <p class="err" id="e3"></p>
  <div class="go"><button class="btn" type="button" data-next data-req="nps">Continuar</button></div>
 </section>
@@ -371,10 +371,10 @@ $('#nps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('#gosta').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});
 $('#ano').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#ano button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.ano=b.dataset.v;$('#e4').textContent='';});
 const er=(id,m)=>{$(id).textContent=m;return !m};
-const ok={nps:()=>er('#e3',st.nps===null?'Escolha uma nota de 0 a 10.':''),
+const ok={nps:()=>er('#e3',st.nps===null?'Escolha uma nota de 0 a 10.':(!$('#melhorar').hidden&&!($('#melhorar textarea').value||'').trim())?'Conte o que faria 2027 ser nota 10.':!$$('#gosta button[aria-pressed="true"]').length?'Marque pelo menos uma opção do que ele mais gosta.':!($('#mudou').value||'').trim()?'Conte o que mudou este ano.':''),
  ano:()=>er('#e4',st.ano===null?'Escolha uma opção.':''),
  dados:()=>er('#e5',!$('#nasc').value||!$('#bairro').value.trim()?'Preencha a data de nascimento e o bairro.':''),
- email:()=>{const v=$('#email').value.trim();return er('#e7',v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Confira o e-mail.':'')}};
+ email:()=>{const v=$('#email').value.trim();return er('#e7',!v?'Preencha o e-mail.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Confira o e-mail.':'')}};
 /* Envia as respostas ao Capta (api/feedback → capta-feedback). Nunca trava a tela: se falhar, a família segue para o agradecimento. */
 function enviar(){
  try{
