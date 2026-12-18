@@ -360,7 +360,7 @@ const conta=el=>{const n=+el.dataset.conta;if(!n)return;const t0=performance.now
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function show(i,x,y){
   if(i===cur&&steps[i].classList.contains('on'))return;
-  const velho=steps[cur],novo=steps[i];cur=i;
+  const velho=steps[cur],novo=steps[i];cur=i;ping(i);
   steps.forEach(s=>s.classList.remove('sai','entra'));
   velho.classList.remove('on');velho.classList.add('sai');
   novo.style.setProperty('--x',(x??50)+(x==null?'%':'px'));novo.style.setProperty('--y',(y??92)+(y==null?'%':'px'));
@@ -375,10 +375,13 @@ function show(i,x,y){
 const avanca=(x,y)=>show(Math.min(cur+1,last),x,y);
 $$('[data-toque]').forEach(s=>s.addEventListener('click',e=>{if(e.target.closest('button,a,input,textarea,label'))return;avanca(e.clientX,e.clientY);}));
 /* O que a pessoa já fez fica guardado neste aparelho (por família): ao abrir o link de novo, ela cai direto na tela final, sem responder tudo outra vez. */
-const KEY='retro:'+(LEAD||NC.toLowerCase()||'anon');
+const KEY='retro:'+(LEAD?LEAD+':'+NC.toLowerCase():(NC.toLowerCase()||'anon'));
 const lerS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return{}}};
 const gravaS=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let S=lerS();
+/* Avisa o Capta até onde a família chegou (só o maior passo), para a secretaria ver quem abriu, quem parou no meio e quem terminou. */
+let pingMax=-1;
+function ping(i){if(!LEAD||S.fim||i<=pingMax)return;pingMax=i;try{fetch('/api/feedback',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({progresso:1,capta_lead_id:LEAD,crianca:NC,passo:i,passos:steps.length})}).catch(()=>{});}catch(e){}}
 const marca=k=>{S.feitos=S.feitos||{};S.feitos[k]=1;gravaS();$('#ac-'+k).classList.add('feito')};
 $('#abrir-goo').addEventListener('click',e=>{e.stopPropagation();const ab=$('#ax-goo').hidden;$('#ax-goo').hidden=!ab;e.currentTarget.setAttribute('aria-expanded',String(ab));e.currentTarget.textContent=ab?'Fechar':'Avaliar';if(ab)setTimeout(()=>$('#opiniao').focus({preventScroll:true}),50);});
 $('#opiniao').addEventListener('input',()=>{S.op=$('#opiniao').value;gravaS()});
@@ -463,8 +466,9 @@ $('#salvar').addEventListener('click',async e=>{e.stopPropagation();const b=awai
 
 document.documentElement.style.setProperty('--fundo',corDe(steps[0]));$$('#prog i')[0].classList.add('ok');$('#logo').style.visibility='hidden';
 if(S.fim){if(S.op)$('#opiniao').value=S.op;Object.keys(S.feitos||{}).forEach(k=>{const a=$('#ac-'+k);if(a)a.classList.add('feito')});show(last,innerWidth/2,innerHeight/2);}
+if(!S.fim)ping(0);
 /* Outro aparelho (ou dados do navegador limpos): pergunta ao Capta se essa família já respondeu e, se sim, abre direto na tela final. */
-if(!S.fim&&LEAD){fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consulta:1,capta_lead_id:LEAD})}).then(r=>r.json()).then(d=>{if(d&&d.respondeu&&cur===0&&!S.fim){S.fim=1;gravaS();show(last,innerWidth/2,innerHeight/2);}}).catch(()=>{});}
+if(!S.fim&&LEAD){fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consulta:1,capta_lead_id:LEAD,crianca:NC})}).then(r=>r.json()).then(d=>{if(d&&d.respondeu&&cur===0&&!S.fim){S.fim=1;gravaS();show(last,innerWidth/2,innerHeight/2);}}).catch(()=>{});}
 }
 </script>
 </body>
