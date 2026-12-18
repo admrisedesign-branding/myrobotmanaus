@@ -140,8 +140,8 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="meio">
   <img class="logo an" src="/assets/logo-branco.png" alt="My Robot">
   <div class="ano an">2026</div>
-  <h1 class="T an" style="color:var(--cream)">A retrospectiva do <span data-crianca>Pedro</span></h1>
-  <p class="an" style="font-weight:600;font-size:17px"><span data-resp>Mariana, </span>tem um ano inteiro de história aqui. Do primeiro dia de aula até hoje, separamos o que o <span data-crianca>Pedro</span> viveu na My Robot.</p>
+  <h1 class="T an" style="color:var(--cream)">A retrospectiva <span data-g="do">do</span> <span data-crianca>Pedro</span></h1>
+  <p class="an" style="font-weight:600;font-size:17px"><span data-resp>Mariana, </span>tem um ano inteiro de história aqui. Do primeiro dia de aula até hoje, separamos o que <span data-g="o">o</span> <span data-crianca>Pedro</span> viveu na My Robot.</p>
  </div>
  <div class="vidro">Leva 1 minuto. As respostas ajudam a escola a fazer <b>2027 ainda melhor</b>.</div>
  <div class="go"><button class="btn" type="button" data-next>Ver a retrospectiva</button></div>
@@ -150,7 +150,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 <section class="step az cor" data-toque>
  <div class="meio">
   <span class="kick an">Lembra do primeiro dia?</span>
-  <h2 class="T an"><span data-crianca>Pedro</span> chegou curioso, sem saber do que era capaz</h2>
+  <h2 class="T an"><span data-crianca>Pedro</span> chegou <span data-g="curioso">curioso</span>, sem saber do que era capaz</h2>
   <p class="L an" id="kitdia">Peças, ideias e muitas perguntas. Era só o começo.</p>
  </div>
  <p class="dica">Toque para continuar <b>→</b></p>
@@ -177,7 +177,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 <section class="step rx cor" data-toque>
  <div class="meio">
   <div class="icog an"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16h6"/></svg></div>
-  <span class="kick an" id="kitkick">As aulas dele</span>
+  <span class="kick an" id="kitkick">As aulas <span data-g="dele">dele</span></span>
   <h2 class="T an">Robótica, programação e desafios</h2>
   <p class="L an" id="kittxt">Montar, programar e ver o robô ganhar vida.</p>
  </div>
@@ -186,9 +186,9 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 
 <section class="step no" data-toque>
  <div class="meio">
-  <span class="kick an" style="color:var(--or)">O que ficou com ele</span>
+  <span class="kick an" style="color:var(--or)">O que ficou com <span data-g="ele">ele</span></span>
   <h2 class="T an">Cada robô foi um <em>problema resolvido</em></h2>
-  <p class="L an">Ele chegou curioso. Hoje monta, programa e explica o próprio projeto. Por trás de cada montagem, treinou quatro coisas que vão com ele para a vida.</p>
+  <p class="L an"><span data-g="Ele">Ele</span> chegou <span data-g="curioso">curioso</span>. Hoje monta, programa e explica o próprio projeto. Por trás de cada montagem, treinou quatro coisas que vão com <span data-g="ele">ele</span> para a vida.</p>
  </div>
  <p class="dica">Toque para ver <b>→</b></p>
 </section>
@@ -236,20 +236,20 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 <section class="step no">
  <span class="kick" style="color:var(--or)">Sua opinião</span>
  <h2 class="T">E pra vocês, como foi esse ano?</h2>
- <p class="L">De 0 a 10, quanto o <span data-crianca>Pedro</span> curtiu as aulas?</p>
+ <p class="L">De 0 a 10, quanto <span data-g="o">o</span> <span data-crianca>Pedro</span> curtiu as aulas?</p>
  <div class="nps" id="nps"></div>
  <div class="ends"><span>Não curtiu</span><span>Amou</span></div>
  <label class="f" id="melhorar" hidden><span>O que faria 2027 ser nota 10?</span><textarea rows="3" placeholder="Pode contar, a gente lê tudo com carinho"></textarea></label>
- <p class="L" style="margin-top:6px">Do que ele mais gosta na My Robot? <span style="color:var(--faint)">(marque pelo menos um)</span></p>
+ <p class="L" style="margin-top:6px">Do que <span data-g="ele">ele</span> mais gosta na My Robot? <span style="color:var(--faint)">(marque pelo menos um)</span></p>
  <div class="chips" id="gosta"></div>
- <label class="f" style="margin-top:6px"><span>O que mudou no <span data-crianca>Pedro</span> este ano?</span><textarea id="mudou" rows="3" placeholder="Ficou mais paciente, adora explicar como as coisas funcionam…"></textarea></label>
+ <label class="f" style="margin-top:6px"><span>O que mudou <span data-g="no">no</span> <span data-crianca>Pedro</span> este ano?</span><textarea id="mudou" rows="3" placeholder="Ficou mais paciente, adora explicar como as coisas funcionam…"></textarea></label>
  <p class="err" id="e3"></p>
  <div class="go"><button class="btn" type="button" data-next data-req="nps">Continuar</button></div>
 </section>
 
 <section class="step no futuro">
  <span class="kick" style="color:var(--or)">O futuro</span>
- <h2 class="T">O que ele constrói hoje, <em>leva para a vida</em></h2>
+ <h2 class="T">O que <span data-g="ele">ele</span> constrói hoje, <em>leva para a vida</em></h2>
  <svg viewBox="0 0 320 150" aria-hidden="true">
   <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset=".5" stop-color="#7C4DFF"/><stop offset="1" stop-color="#FF4D00"/></linearGradient></defs>
   <path d="M10 130 C80 125 120 100 160 80 S250 30 305 18" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>
@@ -259,8 +259,8 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
    <circle cx="300" cy="20" r="11" fill="#FF4D00"/><text x="232" y="48">profissão</text>
   </g>
  </svg>
- <p class="L" style="color:#fff">Daqui a alguns anos, o <span data-crianca>Pedro</span> vai usar tecnologia em qualquer profissão que escolher. O que ele treina aqui, toda semana, vai com ele para a escola, para a faculdade e para o trabalho.</p>
- <p class="L">Quanto antes começa, mais natural fica. Investir nisso agora é dar a ele uma vantagem que ninguém tira.</p>
+ <p class="L" style="color:#fff">Daqui a alguns anos, <span data-g="o">o</span> <span data-crianca>Pedro</span> vai usar tecnologia em qualquer profissão que escolher. O que <span data-g="ele">ele</span> treina aqui, toda semana, vai com <span data-g="ele">ele</span> para a escola, para a faculdade e para o trabalho.</p>
+ <p class="L">Quanto antes começa, mais natural fica. Investir nisso agora é dar <span data-g="a_ele">a ele</span> uma vantagem que ninguém tira.</p>
  <div class="go"><button class="btn" type="button" data-next>Continuar</button></div>
 </section>
 
@@ -268,7 +268,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
  <div class="meio">
   <span class="kick an" style="color:var(--or)">2027</span>
   <h2 class="T an">Vamos continuar essa história <em>em 2027?</em></h2>
-  <p class="L an">O <span data-crianca>Pedro</span> já deu os primeiros passos. No ano que vem, os projetos ficam maiores e os desafios, mais legais.</p>
+  <p class="L an"><span data-g="O">O</span> <span data-crianca>Pedro</span> já deu os primeiros passos. No ano que vem, os projetos ficam maiores e os desafios, mais legais.</p>
   <div id="ano" class="an" style="display:grid;gap:10px"></div>
   <p class="err" id="e4"></p>
  </div>
@@ -278,8 +278,8 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 <section class="step no">
  <span class="kick" style="color:var(--or)">Quase lá</span>
  <h2 class="T">Só faltam 2 informações</h2>
- <p class="L">No aniversário do <span data-crianca>Pedro</span>, a gente manda uma mensagem de parabéns. E o bairro nos ajuda a conhecer melhor cada família.</p>
- <label class="f"><span>Data de nascimento do <span data-crianca>Pedro</span></span><input type="date" id="nasc"></label>
+ <p class="L">No aniversário <span data-g="do">do</span> <span data-crianca>Pedro</span>, a gente manda uma mensagem de parabéns. E o bairro nos ajuda a conhecer melhor cada família.</p>
+ <label class="f"><span>Data de nascimento <span data-g="do">do</span> <span data-crianca>Pedro</span></span><input type="date" id="nasc"></label>
  <label class="f"><span>Bairro onde moram</span><input type="text" id="bairro" list="bairros" placeholder="Adrianópolis" autocomplete="off"></label>
  <datalist id="bairros"></datalist>
  <p class="err" id="e5"></p>
@@ -298,7 +298,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 
 <section class="step no hub">
  <h2 class="T">Obrigada<span data-resp-fim>, Mariana</span>!</h2>
- <p class="L">Foi um ano lindo ao lado do <span data-crianca>Pedro</span>. Se quiser, continue essa história por aqui. Pode voltar a este link quando quiser.</p>
+ <p class="L">Foi um ano lindo ao lado <span data-g="do">do</span> <span data-crianca>Pedro</span>. Se quiser, continue essa história por aqui. Pode voltar a este link quando quiser.</p>
 
  <div class="acao" id="ac-ind">
   <span class="ai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></span>
@@ -319,7 +319,7 @@ input:focus,textarea:focus,button:focus-visible,[role=button]:focus-visible{outl
 
  <div class="acao" id="ac-tro">
   <img id="verimg" alt="Troféu Robótica 2026 do Pedro em tamanho de story">
-  <div class="at"><b>Salve o troféu<i class="ck">Feito</i></b><small id="vdica">Poste no story do <span data-crianca>Pedro</span>. Se não salvar, toque e segure a imagem.</small></div>
+  <div class="at"><b>Salve o troféu<i class="ck">Feito</i></b><small id="vdica">Poste no story <span data-g="do">do</span> <span data-crianca>Pedro</span>. Se não salvar, toque e segure a imagem.</small></div>
   <button class="ab" type="button" id="salvar">Salvar</button>
  </div>
 
@@ -343,9 +343,20 @@ techbot:['TechBot','Montagens mais elaboradas, com sensores e programação que 
 gamebot:['GameBot','Criou e programou jogos e controles, e aprendeu a testar até funcionar.','Chegou apaixonado por jogos e descobriu que dava para criar o próprio.','Montar controles, programar as regras e testar até o jogo funcionar de verdade.','Deixou de só jogar e passou a criar. O jeito de pensar mudou junto.'],
 autobot:['Autobot','Construiu veículos e os fez andar sozinhos, com a própria programação.','Chegou curioso para saber como um veículo anda e quem o comanda.','Montar o carrinho, programar o caminho e vê-lo seguir sozinho. Cada teste ensinou algo novo.','Aprendeu que o robô faz o que a gente programa, e que dá para melhorar sempre.'],
 aibotadvanced:['AIBot Advanced','Projetos avançados em que o robô aprende a reagir ao que vê e escuta.','Chegou querendo entender como as máquinas reagem ao que acontece ao redor.','Projetos avançados em que o robô percebe o ambiente e responde sozinho.','Passou a enxergar a tecnologia como algo que ele consegue entender e construir.']};
-const KIT=KITS[(P.get('k')||'').toLowerCase().replace(/[^a-z]/g,'')];
-if(KIT){$('#kitkick').textContent='As aulas dele · Kit '+KIT[0];$('#kittxt').textContent=KIT[1];$('#kitdia').textContent=KIT[2];$('#kitaula').textContent=KIT[3];$('#kitmudou').textContent=KIT[4];}
 const NC=(P.get('c')||'').trim().slice(0,40),NR=(P.get('r')||'').trim().slice(0,40);
+/* Gênero da criança: ?g=f|m (o Capta manda); sem ele, deduz pelo primeiro nome. Muda o/a, do/da, ele/ela e curioso/curiosa nos textos. */
+const semAcento=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function ehFem(nome){const n=semAcento((nome||'').trim().split(/\s+/)[0]).replace(/[^a-z]/g,'');if(!n)return false;
+ if(/^(luca|joshua|nicola|jonata|jonatha|gianluca|caua|elias|noah|saulo|mica|tobias|matias|josue|barnabe|zacarias|jeremias|isaias|uriel|samuel|gabriel|daniel|rafael|miguel|ismael|emanuel|ezequiel|davi|levi|henrique)$/.test(n))return false;
+ if(/a$/.test(n))return true;
+ if(/^(beatriz|isabel|raquel|ester|ruth|sarah|hannah|alice|maite|liz|lis|thais|yasmin|jasmin|ingrid|iris|helen|karen|carol|mel|sophie|julie|marie|agnes|ines|rute|noemi|elisabete|jaqueline|michele|gisele|rachel|rebeca|nicole|charlotte|joyce|grace|rose|ivone|alinne|lorrane|ellen|emelly)$/.test(n))return true;
+ return /(elle|ielle|ine|ice|ise|yse|ily|illy|aly|ally|lyn|lyne)$/.test(n);}
+const GP=(P.get('g')||'').toLowerCase(),FEM=GP==='f'?true:GP==='m'?false:ehFem(NC);
+const GF={do:'da',no:'na',o:'a',O:'A',ele:'ela',Ele:'Ela',dele:'dela',a_ele:'a ela',curioso:'curiosa'};
+if(FEM)$$('[data-g]').forEach(e=>{e.textContent=GF[e.dataset.g]||e.textContent;});
+const gk=t=>FEM?t.replace(/curioso/g,'curiosa').replace(/apaixonado/g,'apaixonada').replace(/\bele\b/g,'ela'):t;
+const KIT=KITS[(P.get('k')||'').toLowerCase().replace(/[^a-z]/g,'')];
+if(KIT){$('#kitkick').textContent='As aulas '+(FEM?'dela':'dele')+' · Kit '+KIT[0];$('#kittxt').textContent=gk(KIT[1]);$('#kitdia').textContent=gk(KIT[2]);$('#kitaula').textContent=gk(KIT[3]);$('#kitmudou').textContent=gk(KIT[4]);}
 $$('[data-crianca]').forEach(e=>e.textContent=NC||'seu filho');
 $$('[data-resp]').forEach(e=>e.textContent=NR?NR+', ':'');
 $$('[data-resp-fim]').forEach(e=>e.textContent=NR?', '+NR:'');
@@ -456,7 +467,7 @@ async function story(){
 }
 story().then(b=>{$('#verimg').src=URL.createObjectURL(b);});
 const conviteUrl='https://www.myrobotmanaus.com/indicacao?utm_source=indicacao&utm_medium=retrospectiva&utm_campaign=indicacao_2027&utm_content='+encodeURIComponent('familia_'+crianca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'))+(LEAD?'&utm_term='+LEAD:'');
-const conviteTxt=`Oi! O ${crianca} faz robótica na My Robot e a gente ama. Eles liberaram uma aula experimental exclusiva para quem vier por indicação nossa. Agenda por aqui:`;
+const conviteTxt=`Oi! ${FEM?'A':'O'} ${crianca} faz robótica na My Robot e a gente ama. Eles liberaram uma aula experimental exclusiva para quem vier por indicação nossa. Agenda por aqui:`;
 $('#compartilhar').addEventListener('click',async e=>{e.stopPropagation();
   try{if(navigator.share){await navigator.share({title:'Convite My Robot',text:conviteTxt,url:conviteUrl});marca('ind');return;}}catch(er){if(er&&er.name==='AbortError')return;}
   marca('ind');location.href='https://wa.me/?text='+encodeURIComponent(conviteTxt+' '+conviteUrl);});
