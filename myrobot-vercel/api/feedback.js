@@ -37,13 +37,23 @@ export default async function handler(req, res) {
 
   try {
     const b = req.body || {};
+    // progresso: até que passo a família chegou (o Capta guarda só o maior)
+    if (b.progresso) {
+      if (!/^[0-9a-f-]{36}$/i.test(String(b.capta_lead_id || ""))) return res.status(200).json({ ok: false });
+      await fetch(`${base}/api/capta-feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug, token, progresso: true, lead_id: String(b.capta_lead_id), crianca: String(b.crianca || "").slice(0, 60), passo: b.passo, passos: b.passos }),
+      }).catch(() => {});
+      return res.status(200).json({ ok: true });
+    }
     // consulta: "essa família já respondeu?" — o link volta direto para a tela final em qualquer aparelho
     if (b.consulta) {
       if (!/^[0-9a-f-]{36}$/i.test(String(b.capta_lead_id || ""))) return res.status(200).json({ respondeu: false });
       const rc = await fetch(`${base}/api/capta-feedback`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug, token, pesquisa: "Matriculados", consulta: true, lead_id: String(b.capta_lead_id) }),
+        body: JSON.stringify({ slug, token, pesquisa: "Matriculados", consulta: true, lead_id: String(b.capta_lead_id), crianca: String(b.crianca || "").slice(0, 60) }),
       });
       const dc = rc.ok ? await rc.json().catch(() => ({})) : {};
       return res.status(200).json({ respondeu: !!dc.respondeu });
