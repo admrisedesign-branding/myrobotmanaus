@@ -189,7 +189,7 @@
   };
 
   var EVENTO = qs.get("evento") || EVENTO_ATUAL || _sv.evento;
-  var KEY = qs.get("key") || _sv.key || "myrobot2026";
+  var KEY = qs.get("key") || _sv.key || "";
   if (qs.get("evento")) {
     _sv.evento = EVENTO; _sv.key = KEY;
     try { localStorage.setItem("mr_evento", JSON.stringify(_sv)); } catch(e){}
@@ -381,7 +381,7 @@
 
   (function(){
     var qs = new URLSearchParams(location.search);
-    var ev = qs.get("evento")||"", key = qs.get("key")||"myrobot2026";
+    var ev = qs.get("evento")||"", key = qs.get("key")||"";
     var q = "?evento="+encodeURIComponent(ev)+"&key="+encodeURIComponent(key);
     // reconstrói os links mantendo evento/key
     document.querySelectorAll(".sidebar a").forEach(function(a){

@@ -9,7 +9,7 @@
 // função capta_evento_leads(slug, token, evento), que valida o mesmo par
 // slug+ingest_token já usado para gravar e devolve só os leads daquele evento.
 //
-// GET /api/relatorio-evento?evento=<nome>&key=myrobot2026
+// GET /api/relatorio-evento?evento=<nome>&key=<senha da variável RELATORIO_KEY>
 //     &debug=1      → o que existe no Capta, sem processar
 const SUPABASE_URL  = process.env.CAPTA_SUPABASE_URL || "https://oaezsozoriqnkurxncjs.supabase.co";
 const SUPABASE_ANON = process.env.CAPTA_SUPABASE_ANON;
@@ -69,7 +69,8 @@ function localDe(l) {
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   if (req.method === "OPTIONS") return res.status(200).end();
-  if ((req.query.key || "") !== "myrobot2026") return res.status(403).json({ error: "key inválida" });
+  const RELATORIO_KEY = process.env.RELATORIO_KEY;
+  if (!RELATORIO_KEY || (req.query.key || "") !== RELATORIO_KEY) return res.status(403).json({ error: "key inválida" });
 
   const evento = String(req.query.evento || "").trim();
   if (!evento) return res.status(400).json({ error: "informe ?evento=" });
