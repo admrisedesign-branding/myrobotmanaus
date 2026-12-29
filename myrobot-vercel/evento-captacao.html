@@ -279,7 +279,7 @@
   // tablets, ninguém precisa reabrir link nenhum: o local sai da data.
   var LOCAIS_POR_DIA = LOCAIS_ATUAIS;
   var LOCAL = qs.get("local") || LOCAIS_POR_DIA[HOJE_ISO] || LOCAL_PADRAO || _sv.local;
-  var KEY = qs.get("key") || _sv.key || "myrobot2026";
+  var KEY = qs.get("key") || _sv.key || "";
   var VOUCHER = qs.get("voucher") || _sv.voucher || "150";
   if (qs.get("evento")) {
     try { localStorage.setItem("mr_evento", JSON.stringify({evento:EVENTO, local:LOCAL, key:KEY, voucher:VOUCHER})); } catch(e){}
@@ -487,7 +487,7 @@
   });
 
   (function(){
-    var qs=new URLSearchParams(location.search), ev=qs.get("evento")||"", key=qs.get("key")||"myrobot2026";
+    var qs=new URLSearchParams(location.search), ev=qs.get("evento")||"", key=qs.get("key")||"";
     var q="?evento="+encodeURIComponent(ev)+"&key="+encodeURIComponent(key);
     document.querySelectorAll(".sidebar a").forEach(function(a){var b=a.getAttribute("href");if(b&&b.indexOf(".html")>-1)a.href=b+q;});
     var sb=document.getElementById("sidebar"),ov=document.getElementById("overlay"),tg=document.getElementById("menuToggle");
